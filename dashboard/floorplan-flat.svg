@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" height="100%" class="floorplan-svg">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <style>
+    .floor-title { font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #475569; }
+    .room-group { cursor: pointer; transition: all 0.2s ease; }
+    .room-group:hover rect.room-bg { stroke-width: 3px; filter: brightness(0.97); }
+    .room-unmonitored { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4,4; }
+    .unmonitored-text { font-family: system-ui, sans-serif; font-size: 11px; fill: #94a3b8; font-style: italic; }
+    .room-bg { stroke-width: 2px; rx: 8px; ry: 8px; }
+    .room-title { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .room-metric { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #334155; }
+    .room-state-badge { font-family: system-ui, sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .room-alert-icon { font-size: 14px; }
+    .wall-marker { stroke: #94a3b8; stroke-width: 2; }
+    .compass { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; fill: #64748b; }
+  </style>
+
+  <!-- ================= GROUND FLOOR ================= -->
+  <g id="ground-floor" transform="translate(20, 30)">
+    <text x="0" y="0" class="floor-title">GROUND FLOOR</text>
+
+    <!-- Compass North Marker -->
+    <g transform="translate(15, 25)">
+      <circle cx="10" cy="10" r="12" fill="#e2e8f0" stroke="#94a3b8"/>
+      <path d="M10,2 L6,14 L10,11 L14,14 Z" fill="#ef4444"/>
+      <text x="7" y="-3" class="compass">N</text>
+    </g>
+
+    <!-- Garage (Unmonitored) -->
+    <rect x="0" y="50" width="90" height="150" class="room-unmonitored" rx="6"/>
+    <text x="45" y="120" text-anchor="middle" class="unmonitored-text">Garage</text>
+    <text x="45" y="135" text-anchor="middle" class="unmonitored-text">(not monitored)</text>
+
+    <!-- Laundry Room (Monitored - Node 3) -->
+    <g id="room-laundry" class="room-group">
+      <rect x="95" y="50" width="105" height="150" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="147" y="75" text-anchor="middle" class="room-title">Laundry</text>
+      <text id="metric-laundry" x="147" y="105" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-laundry" x="147" y="130" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-laundry" x="147" y="160" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Dining Area (Unmonitored) -->
+    <rect x="205" y="50" width="100" height="90" class="room-unmonitored" rx="6"/>
+    <text x="255" y="90" text-anchor="middle" class="unmonitored-text">Dining Area</text>
+    <text x="255" y="105" text-anchor="middle" class="unmonitored-text">(shared air)</text>
+
+    <!-- Kitchen (Monitored - Node 1) -->
+    <g id="room-kitchen" class="room-group">
+      <rect x="205" y="145" width="100" height="165" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="255" y="170" text-anchor="middle" class="room-title">Kitchen</text>
+      <text id="metric-kitchen" x="255" y="200" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-kitchen" x="255" y="225" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-kitchen" x="255" y="255" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Living Room (Monitored - Node 2) -->
+    <g id="room-living_room" class="room-group">
+      <rect x="310" y="50" width="105" height="175" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="362" y="75" text-anchor="middle" class="room-title">Living Room</text>
+      <text id="metric-living_room" x="362" y="105" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-living_room" x="362" y="130" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-living_room" x="362" y="160" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Entrance Hall (Unmonitored) -->
+    <rect x="310" y="230" width="105" height="80" class="room-unmonitored" rx="6"/>
+    <text x="362" y="265" text-anchor="middle" class="unmonitored-text">Entrance Hall</text>
+    <text x="362" y="280" text-anchor="middle" class="unmonitored-text">(not monitored)</text>
+
+    <!-- Office (Monitored - Node 4) -->
+    <g id="room-office" class="room-group">
+      <rect x="310" y="315" width="105" height="95" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="362" y="340" text-anchor="middle" class="room-title">Home Office</text>
+      <text id="metric-office" x="362" y="365" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-office" x="362" y="388" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-office" x="362" y="405" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+  </g>
+
+  <!-- Divider Line Between Floors -->
+  <line x1="460" y1="20" x2="460" y2="450" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- ================= UPPER FLOOR ================= -->
+  <g id="upper-floor" transform="translate(480, 30)">
+    <text x="0" y="0" class="floor-title">UPPER FLOOR</text>
+
+    <!-- Outside Node 6 Mount (North Wall above garage) -->
+    <g transform="translate(10, 45)">
+      <rect x="0" y="0" width="75" height="65" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+      <text x="37" y="18" text-anchor="middle" style="font-family: system-ui; font-size: 10px; font-weight:700; fill:#1e40af;">OUTSIDE (N)</text>
+      <text id="metric-outside_north" x="37" y="38" text-anchor="middle" style="font-family: system-ui; font-size: 11px; font-weight:600; fill:#334155;">-- °C</text>
+      <text id="metric-outside_rh" x="37" y="52" text-anchor="middle" style="font-family: system-ui; font-size: 11px; font-weight:600; fill:#334155;">-- %</text>
+    </g>
+
+    <!-- Bathroom 1 (Monitored - Node 5) -->
+    <g id="room-bathroom" class="room-group">
+      <rect x="10" y="125" width="95" height="135" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="57" y="150" text-anchor="middle" class="room-title">Bathroom</text>
+      <text id="metric-bathroom" x="57" y="180" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-bathroom" x="57" y="205" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-bathroom" x="57" y="235" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Bathroom 2 (Unmonitored) -->
+    <rect x="10" y="265" width="95" height="75" class="room-unmonitored" rx="6"/>
+    <text x="57" y="300" text-anchor="middle" class="unmonitored-text">Bathroom 2</text>
+    <text x="57" y="315" text-anchor="middle" class="unmonitored-text">(not monitored)</text>
+
+    <!-- Upper Landing / Corridor (Unmonitored) -->
+    <rect x="110" y="50" width="85" height="290" class="room-unmonitored" rx="6"/>
+    <text x="152" y="180" text-anchor="middle" class="unmonitored-text" transform="rotate(-90 152 180)">Landing (Hall)</text>
+
+    <!-- Parents Room (Monitored - Node 9) -->
+    <g id="room-parents_room" class="room-group">
+      <rect x="200" y="50" width="105" height="110" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="252" y="75" text-anchor="middle" class="room-title">Parents Room</text>
+      <text id="metric-parents_room" x="252" y="100" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-parents_room" x="252" y="122" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-parents_room" x="252" y="145" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Ironing Room (Monitored - Node 7) -->
+    <g id="room-ironing_room" class="room-group">
+      <rect x="200" y="165" width="105" height="85" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="252" y="190" text-anchor="middle" class="room-title">Ironing Room</text>
+      <text id="metric-ironing_room" x="252" y="210" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-ironing_room" x="252" y="228" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-ironing_room" x="252" y="243" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Teenager Room 2 (Monitored - Node 8) -->
+    <g id="room-teen_room" class="room-group">
+      <rect x="200" y="255" width="105" height="120" class="room-bg" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="252" y="280" text-anchor="middle" class="room-title">Teen Room</text>
+      <text id="metric-teen_room" x="252" y="305" text-anchor="middle" class="room-metric">-- °C | -- %</text>
+      <text id="badge-teen_room" x="252" y="328" text-anchor="middle" class="room-state-badge" fill="#64748b">NORMAL</text>
+      <text id="icons-teen_room" x="252" y="355" text-anchor="middle" class="room-alert-icon"></text>
+    </g>
+
+    <!-- Other Bedrooms / Game Room (Unmonitored) -->
+    <rect x="310" y="50" width="80" height="150" class="room-unmonitored" rx="6"/>
+    <text x="350" y="120" text-anchor="middle" class="unmonitored-text">Room 1</text>
+    <text x="350" y="135" text-anchor="middle" class="unmonitored-text">(unmonitored)</text>
+
+    <rect x="310" y="205" width="80" height="170" class="room-unmonitored" rx="6"/>
+    <text x="350" y="280" text-anchor="middle" class="unmonitored-text">Game Room</text>
+    <text x="350" y="295" text-anchor="middle" class="unmonitored-text">(unmonitored)</text>
+  </g>
+</svg>
+

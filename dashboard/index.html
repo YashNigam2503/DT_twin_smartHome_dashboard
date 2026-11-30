@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Digital Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Header -->
+    <header class="header-card">
+      <div class="brand-section">
+        <h1>Smart Home Digital Twin</h1>
+        <p>Passive House • Stambruges, Belgium</p>
+      </div>
+      <div class="status-pills">
+        <div id="conn-pill" class="pill pill-connection disconnected">
+          <span class="dot">●</span> <span id="conn-text">Connecting...</span>
+        </div>
+        <div class="pill pill-time">
+          <span>🕒 Twin Time:</span> <span id="twin-time">--:--:--</span>
+        </div>
+        <div class="pill pill-time">
+          <span>⚡ Speed:</span> <span id="replay-speed">600x</span>
+        </div>
+        <div id="house-state-pill" class="pill pill-energy-state">
+          <span>🏠 House State:</span> <span id="house-state-text">QUIET</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Outside Conditions Strip -->
+    <section class="outside-strip">
+      <div class="strip-item">
+        <span class="label">Outside (North Wall):</span>
+        <span id="outside-north-val" class="value">-- °C | -- %</span>
+        <span id="outside-suspect-badge" style="visibility:hidden; color:#c2410c; font-size:11px; font-weight:700;">[SUSPECT RH]</span>
+      </div>
+      <div class="strip-item">
+        <span class="label">Airport Station:</span>
+        <span id="weather-temp-val" class="value">-- °C</span>
+      </div>
+      <div class="strip-item">
+        <span class="label">Pressure:</span>
+        <span id="weather-press-val" class="value">-- mmHg</span>
+      </div>
+      <div class="strip-item">
+        <span class="label">Outdoor RH:</span>
+        <span id="weather-rh-val" class="value">-- %</span>
+      </div>
+      <div class="strip-item">
+        <span class="label">Wind:</span>
+        <span id="weather-wind-val" class="value">-- m/s</span>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      
+      <!-- Left Column: Floorplan & Energy Chart -->
+      <div class="left-column" style="display: flex; flex-direction: column; gap: 16px;">
+        
+        <!-- Floorplan Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>🏠 Live Floor Plan</span>
+            <small style="color: var(--text-muted); font-size: 12px; font-weight: normal;">Click any room for 24h history</small>
+          </div>
+          <div class="fp-toolbar">
+            <div class="fp-select" id="fp-floor-control">
+              <label for="fp-floor-select">Floor</label>
+              <select id="fp-floor-select">
+                <option value="ground" selected>Ground</option>
+                <option value="upper">Upper</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <fieldset class="seg" id="fp-layer-control">
+              <legend>Layer</legend>
+              <label><input type="radio" name="fp-layer" value="comfort" checked><span>Comfort</span></label>
+              <label><input type="radio" name="fp-layer" value="temperature"><span>Temperature</span></label>
+              <label><input type="radio" name="fp-layer" value="humidity"><span>Humidity</span></label>
+              <label><input type="radio" name="fp-layer" value="energy"><span>Energy</span></label>
+            </fieldset>
+          </div>
+          <div id="fp-legend" class="fp-legend"></div>
+          <div class="floorplan-wrapper" id="floorplan-container">
+            <!-- floorplan.svg (isometric) or floorplan-flat.svg (< 600 px), injected by app.js -->
+          </div>
+          <script>
+            // Size the container for the plan that will load, before first paint (no layout shift)
+            (function () {
+              var w = window.innerWidth;
+              document.getElementById("floorplan-container").classList.add(w < 600 ? "fp-flat" : "fp-ground");
+            })();
+          </script>
+          <div id="fp-live" class="sr-only" aria-live="polite"></div>
+          <div class="fp-status">
+            <span id="fp-sun-status">Sun position: waiting for twin time</span>
+            <span class="fp-lights-note">
+              <span id="fp-glow-swatch" class="legend-box legend-glow" aria-hidden="true"></span>
+              <span><b>House lighting load (total):</b> <span id="fp-lights-value">-- Wh</span>.
+                One sub-meter for the whole house: the glow is not per-room lighting.</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Energy Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>⚡ Energy Consumption & 1-Hour Forecast</span>
+          </div>
+          <div class="energy-overview-strip">
+            <div class="energy-metric-box">
+              <div class="metric-title">Appliances Power</div>
+              <div id="appliance-wh" class="metric-value">-- Wh</div>
+            </div>
+            <div class="energy-metric-box">
+              <div class="metric-title">Forecast (Next 60 min)</div>
+              <div id="forecast-wh" class="metric-value">-- Wh</div>
+            </div>
+            <div class="energy-metric-box">
+              <div class="metric-title">Lights Load</div>
+              <div id="lights-wh" class="metric-value">-- Wh</div>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch"></span>Actual Consumption</span>
+            <span class="legend-item"><span class="legend-swatch legend-forecast"></span>1-Hour Forecast</span>
+            <span class="legend-item"><span class="legend-dot"></span>High Usage Alert</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="energyChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Events & Model Status -->
+      <div class="right-column">
+        
+        <!-- Live Event Feed -->
+        <div class="card event-feed-card">
+          <div class="card-title">
+            <span>📋 Activity & Event Feed</span>
+          </div>
+          <div id="event-feed-list" class="event-feed-list">
+            <div class="event-item">Waiting for live events...</div>
+          </div>
+        </div>
+
+        <!-- Model & Fidelity Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>🤖 Digital Twin ML & Drift Monitor</span>
+          </div>
+          <div class="model-metrics-grid">
+            <div class="model-box">
+              <div class="lbl">Model Version</div>
+              <div id="ml-version" class="val">v1 (RF-200)</div>
+            </div>
+            <div class="model-box">
+              <div class="lbl">Drift State</div>
+              <div id="ml-drift-state" class="val" style="color: #15803d;">OK</div>
+            </div>
+            <div class="model-box">
+              <div class="lbl">Live Rolling MAE (24h)</div>
+              <div id="ml-rolling-mae" class="val">-- Wh</div>
+            </div>
+            <div class="model-box">
+              <div class="lbl">Baseline MAE (Last Hour)</div>
+              <div id="ml-baseline-mae" class="val">-- Wh</div>
+            </div>
+            <div class="model-box" style="grid-column: span 2;">
+              <div class="lbl">Last Model Retrain</div>
+              <div id="ml-last-retrain" class="val">--</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Room 24h History Modal -->
+  <div id="room-modal" class="modal-overlay">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-room-title">
+      <div class="modal-header">
+        <h2 id="modal-room-title">Room History</h2>
+        <button id="modal-close" class="modal-close-btn" aria-label="Close room history">&times;</button>
+      </div>
+      <div id="modal-room-badges" style="display:flex; gap:8px; margin-bottom:12px;"></div>
+      <div style="margin-bottom: 16px;">
+        <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Temperature (°C) - Last 24 Hours</h4>
+        <div style="height: 120px;"><canvas id="modalTempChart"></canvas></div>
+      </div>
+      <div>
+        <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Humidity (%) - Last 24 Hours</h4>
+        <div style="height: 120px;"><canvas id="modalHumidityChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

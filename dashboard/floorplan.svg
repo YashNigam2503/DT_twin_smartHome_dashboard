@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-850 -700 1790 1700" width="100%" class="floorplan-svg fp-iso-svg">
+  <metadata id="fp-meta">{"projection":{"k":0.866,"wallH":45,"slabH":10,"floorGap":805},"planNorthDeg":260,"compass":{"x":110,"y":860,"r":70},"viewBox":{"both":[-850,-700,1790,1700],"ground":[-850,60,1790,940],"upper":[-850,-700,1790,880]},"floors":{"ground":{"base":0,"masses":[[0,280,250,420,55],[290,0,530,280,55],[250,280,150,420,55],[400,280,290,230,55],[400,510,290,190,55],[400,700,290,200,55],[690,650,290,250,55]]},"upper":{"base":805,"masses":[[0,280,250,420,10],[400,0,600,230,55],[250,230,150,250,55],[400,230,180,610,55],[250,480,150,260,55],[580,230,120,610,55],[700,230,300,130,55],[700,360,300,250,55],[700,610,300,230,55]]}}}</metadata>
+  <defs>
+    <pattern id="fp-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="14" height="14" class="hatch-bg"/>
+      <line x1="0" y1="0" x2="0" y2="14" class="hatch-line"/>
+    </pattern>
+    <radialGradient id="fp-cook-grad" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#ff9b3d" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="#ffb466" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd3a1" stop-opacity="0"/>
+    </radialGradient>
+    <!-- contact shading: dark at the wall base, transparent 15 units into the room (plan space) -->
+    <linearGradient id="fp-contact-s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0f172a" stop-opacity="0.09"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fp-contact-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a" stop-opacity="0.09"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fp-contact-e" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0f172a" stop-opacity="0.09"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fp-contact-w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a" stop-opacity="0.09"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>
+    <!-- wall faces: face-local bbox, y=0 is the wall base -->
+    <linearGradient id="fp-wall-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="0.07"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="fp-mat-planks" width="240" height="44" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="0" y="0" width="240" height="1.2" fill="#000" fill-opacity="0.035"/><rect x="0" y="22" width="240" height="1.2" fill="#000" fill-opacity="0.035"/><rect x="0" y="0" width="1.2" height="22" fill="#000" fill-opacity="0.035"/><rect x="120" y="22" width="1.2" height="22" fill="#000" fill-opacity="0.035"/></pattern>
+    <pattern id="fp-mat-tiles" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="0" y="0" width="40" height="1.2" fill="#000" fill-opacity="0.035"/><rect x="0" y="0" width="1.2" height="40" fill="#000" fill-opacity="0.035"/></pattern>
+    <pattern id="fp-mat-speckle" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><circle cx="7" cy="9" r="1.4" fill="#000" fill-opacity="0.039"/><circle cx="23" cy="31" r="1.1" fill="#000" fill-opacity="0.039"/><circle cx="41" cy="14" r="1.6" fill="#000" fill-opacity="0.039"/><circle cx="12" cy="44" r="1.2" fill="#000" fill-opacity="0.039"/><circle cx="34" cy="47" r="1.4" fill="#000" fill-opacity="0.039"/><circle cx="46" cy="33" r="1.0" fill="#000" fill-opacity="0.039"/><circle cx="28" cy="4" r="1.2" fill="#000" fill-opacity="0.039"/><circle cx="3" cy="27" r="1.0" fill="#000" fill-opacity="0.039"/></pattern>
+    <!-- window glass (face-local bbox: y=0 is the sill, y=1 the head) -->
+    <linearGradient id="fp-glass" x1="0" y1="1" x2="0.35" y2="0">
+      <stop offset="0" stop-color="#eaf4fc"/><stop offset="0.55" stop-color="#b6d0e6"/><stop offset="1" stop-color="#7ea5c6"/>
+    </linearGradient>
+    <radialGradient id="fp-glass-night" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#fff1c4"/><stop offset="0.6" stop-color="#ffcf73"/><stop offset="1" stop-color="#e59a3a"/>
+    </radialGradient>
+    <filter id="fp-win-bloom" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="fp-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="fp-shadow-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <marker id="fp-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" class="air-head"/>
+    </marker>
+    <clipPath id="fp-clip-ground"><polygon points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0"/><polygon points="-242.5,140.0 -26.0,265.0 -389.7,475.0 -606.2,350.0"/><polygon points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0"/><polygon points="103.9,340.0 355.1,485.0 155.9,600.0 -95.3,455.0"/><polygon points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0"/><polygon points="-259.8,550.0 -8.7,695.0 -181.9,795.0 -433.0,650.0"/><polygon points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0"/></clipPath>
+    <clipPath id="fp-clip-upper"><polygon points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0"/><polygon points="17.3,-565.0 147.2,-490.0 -69.3,-365.0 -199.2,-440.0"/><polygon points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0"/><polygon points="147.2,-490.0 303.1,-400.0 -225.2,-95.0 -381.0,-185.0"/><polygon points="303.1,-400.0 407.0,-340.0 -121.2,-35.0 -225.2,-95.0"/><polygon points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0"/><polygon points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0"/><polygon points="77.9,-150.0 337.7,0.0 138.6,115.0 -121.2,-35.0"/></clipPath>
+  </defs>
+  <rect id="fp-scene-bg" x="-850" y="-700" width="1790" height="1700"/>
+  <g class="floor-plane" data-floor="ground" transform="matrix(0.866 0.5 -0.866 0.5 0 10.0)"><g class="plane-edge"><rect x="230" y="-80" width="630" height="410"/><rect x="-60" y="200" width="350" height="550"/><rect x="190" y="200" width="250" height="550"/><rect x="340" y="200" width="390" height="360"/><rect x="340" y="430" width="390" height="320"/><rect x="340" y="620" width="390" height="330"/><rect x="630" y="200" width="410" height="500"/><rect x="630" y="570" width="390" height="380"/></g><g class="plane-top"><rect x="230" y="-80" width="630" height="410"/><rect x="-60" y="200" width="350" height="550"/><rect x="190" y="200" width="250" height="550"/><rect x="340" y="200" width="390" height="360"/><rect x="340" y="430" width="390" height="320"/><rect x="340" y="620" width="390" height="330"/><rect x="630" y="200" width="410" height="500"/><rect x="630" y="570" width="390" height="380"/></g></g>
+  <g class="floor-plane" data-floor="upper" transform="matrix(0.866 0.5 -0.866 0.5 0 -795.0)"><g class="plane-edge"><rect x="-35" y="225" width="310" height="535"/><rect x="365" y="-55" width="660" height="345"/><rect x="215" y="175" width="210" height="365"/><rect x="215" y="425" width="210" height="375"/><rect x="365" y="175" width="240" height="725"/><rect x="545" y="175" width="180" height="725"/><rect x="665" y="175" width="360" height="245"/><rect x="665" y="305" width="360" height="365"/><rect x="665" y="555" width="360" height="345"/></g><g class="plane-top"><rect x="-35" y="225" width="310" height="535"/><rect x="365" y="-55" width="660" height="345"/><rect x="215" y="175" width="210" height="365"/><rect x="215" y="425" width="210" height="375"/><rect x="365" y="175" width="240" height="725"/><rect x="545" y="175" width="180" height="725"/><rect x="665" y="175" width="360" height="245"/><rect x="665" y="305" width="360" height="365"/><rect x="665" y="555" width="360" height="345"/></g></g>
+  <g id="fp-shadows">
+    <g class="sun-shadow" data-floor="ground"><g id="shadow-ground" filter="url(#fp-shadow-blur)"><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/></g></g>
+    <g class="sun-shadow" data-floor="upper"><g id="shadow-upper" filter="url(#fp-shadow-blur)"><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/><path d=""/></g></g>
+  </g>
+  <g id="fp-compass" class="compass"><polygon class="compass-ring" points="-588.9,520.0 -597.3,524.3 -606.6,527.9 -616.7,530.7 -627.3,532.8 -638.3,534.1 -649.5,534.5 -660.7,534.1 -671.7,532.8 -682.3,530.7 -692.4,527.9 -701.7,524.3 -710.1,520.0 -717.5,515.1 -723.7,509.7 -728.7,503.9 -732.3,497.8 -734.5,491.5 -735.2,485.0 -734.5,478.5 -732.3,472.2 -728.7,466.1 -723.7,460.3 -717.5,454.9 -710.1,450.0 -701.7,445.7 -692.4,442.1 -682.3,439.3 -671.7,437.2 -660.7,435.9 -649.5,435.5 -638.3,435.9 -627.3,437.2 -616.7,439.3 -606.6,442.1 -597.3,445.7 -588.9,450.0 -581.5,454.9 -575.3,460.3 -570.3,466.1 -566.7,472.2 -564.5,478.5 -563.8,485.0 -564.5,491.5 -566.7,497.8 -570.3,503.9 -575.3,509.7 -581.5,515.1"/><polygon class="compass-needle" points="-737.3,449.5 -638.3,475.7 -649.5,485.0 -660.7,494.3"/></g>
+  <g id="ground-floor" class="floor" data-floor="ground">
+    <path class="slab-side" d="M8.7,295.0 L467.6,560.0 L467.6,550.0 L8.7,285.0 Z M710.1,420.0 L467.6,560.0 L467.6,550.0 L710.1,410.0 Z M-606.2,360.0 L-389.7,485.0 L-389.7,475.0 L-606.2,350.0 Z M-26.0,275.0 L-389.7,485.0 L-389.7,475.0 L-26.0,265.0 Z M-389.7,485.0 L-259.8,560.0 L-259.8,550.0 L-389.7,475.0 Z M103.9,350.0 L-259.8,560.0 L-259.8,550.0 L103.9,340.0 Z M-95.3,465.0 L155.9,610.0 L155.9,600.0 L-95.3,455.0 Z M355.1,495.0 L155.9,610.0 L155.9,600.0 L355.1,485.0 Z M-259.8,560.0 L-8.7,705.0 L-8.7,695.0 L-259.8,550.0 Z M155.9,610.0 L-8.7,705.0 L-8.7,695.0 L155.9,600.0 Z M-433.0,660.0 L-181.9,805.0 L-181.9,795.0 L-433.0,650.0 Z M-8.7,705.0 L-181.9,805.0 L-181.9,795.0 L-8.7,695.0 Z M34.6,674.0 L303.1,829.0 L303.1,825.0 L34.6,670.0 Z M623.5,644.0 L303.1,829.0 L303.1,825.0 L623.5,640.0 Z M-181.9,805.0 L69.3,950.0 L69.3,940.0 L-181.9,795.0 Z M285.8,825.0 L69.3,950.0 L69.3,940.0 L285.8,815.0 Z"/>
+    <g class="room-static garage" data-rect="0 280 250 420">
+      <polygon class="room-unmonitored room-garage" points="-242.5,140.0 -26.0,265.0 -389.7,475.0 -606.2,350.0"/>
+      <polygon class="floor-mat" points="-242.5,140.0 -26.0,265.0 -389.7,475.0 -606.2,350.0" fill="url(#fp-mat-speckle)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="0" y="676" width="241" height="15" fill="url(#fp-contact-s)"/><rect x="226" y="280" width="15" height="411" fill="url(#fp-contact-e)"/></g>
+      <polygon class="room-unmonitored room-garage wall-static wall-right" points="-26.0,265.0 -381.9,470.5 -381.9,425.5 -26.0,220.0"/>
+      <rect class="wall-shade" x="280" y="0" width="411" height="45" transform="matrix(-0.866 0.5 0 -1 216.5 125.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored room-garage wall-static wall-cap" points="-33.8,215.5 -26.0,220.0 -381.9,425.5 -389.7,421.0"/>
+      <polygon class="room-unmonitored room-garage wall-static wall-left" points="-606.2,350.0 -389.7,475.0 -389.7,430.0 -606.2,305.0"/>
+      <rect class="wall-shade" x="0" y="0" width="250" height="45" transform="matrix(0.866 0.5 0 -1 -606.2 350.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored room-garage wall-static wall-right" points="-381.9,470.5 -389.7,475.0 -389.7,430.0 -381.9,425.5"/>
+      <rect class="wall-shade" x="691" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 216.5 125.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored room-garage wall-static wall-cap" points="-598.4,300.5 -381.9,425.5 -389.7,430.0 -606.2,305.0"/>
+    </g>
+    <g id="room-living_room" class="room-group" data-name="Living Room" data-floor="ground" data-rect="290 0 530 280" data-base="0">
+      <polygon class="room-bg" points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="330"/>
+      <polygon class="floor-mat" points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0" fill="url(#fp-mat-planks)"/>
+      <polygon class="fx fx-mould-tint" points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0"/>
+      <polygon class="fx fx-cook" points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="290" y="256" width="521" height="15" fill="url(#fp-contact-s)"/><rect x="796" y="0" width="15" height="271" fill="url(#fp-contact-e)"/></g>
+      <polygon class="room-volume" points="251.1,145.0 710.1,410.0 467.6,550.0 8.7,285.0"/>
+      <polygon class="wall wall-right" points="710.1,410.0 475.4,545.5 475.4,500.5 710.1,365.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="0" y="0" width="271" height="45" transform="matrix(-0.866 0.5 0 -1 710.1 410.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="702.3,360.5 710.1,365.0 475.4,500.5 467.6,496.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="8.7,285.0 467.6,550.0 467.6,505.0 8.7,240.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="290" y="0" width="530" height="45" transform="matrix(0.866 0.5 0 -1 -242.5 140.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="475.4,545.5 467.6,550.0 467.6,505.0 475.4,500.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="271" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 710.1 410.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="16.5,235.5 475.4,500.5 467.6,505.0 8.7,240.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -242.5 140.0)"><rect class="win-bloom" x="727.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="728.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="731.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="734.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="734.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="744.0,14.0 750.0,14.0 760.0,31.0 754.0,31.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 710.1 410.0)"><rect class="win-bloom" x="42.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="43.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="46.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="49.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="49.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="59.0,14.0 65.0,14.0 75.0,31.0 69.0,31.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 710.1 410.0)"><rect class="win-bloom" x="182.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="183.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="186.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="189.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="189.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="199.0,14.0 205.0,14.0 215.0,31.0 209.0,31.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="314.8" cy="275.8" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="393.2" cy="351.0" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="287.9" cy="338.2" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M310.9,348.5 L523.9,225.5" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="251.1,100.0 710.1,365.0 467.6,505.0 8.7,240.0"/>
+    </g>
+    <g id="room-laundry" class="room-group" data-name="Laundry" data-floor="ground" data-rect="250 280 150 420" data-base="0">
+      <polygon class="room-bg" points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="260"/>
+      <polygon class="floor-mat" points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0" fill="url(#fp-mat-tiles)"/>
+      <polygon class="fx fx-mould-tint" points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0"/>
+      <polygon class="fx fx-cook" points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="250" y="676" width="141" height="15" fill="url(#fp-contact-s)"/><rect x="376" y="280" width="15" height="411" fill="url(#fp-contact-e)"/><rect x="290" y="280" width="101" height="15" fill="url(#fp-contact-n)"/><rect x="250" y="280" width="15" height="411" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-volume" points="-26.0,265.0 103.9,340.0 -259.8,550.0 -389.7,475.0"/>
+      <polygon class="wall wall-right" points="103.9,340.0 -252.0,545.5 -252.0,500.5 103.9,295.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="280" y="0" width="411" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="96.1,290.5 103.9,295.0 -252.0,500.5 -259.8,496.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="-389.7,475.0 -259.8,550.0 -259.8,505.0 -389.7,430.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="250" y="0" width="150" height="45" transform="matrix(0.866 0.5 0 -1 -606.2 350.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="-252.0,545.5 -259.8,550.0 -259.8,505.0 -252.0,500.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="691" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="-381.9,425.5 -252.0,500.5 -259.8,505.0 -389.7,430.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -606.2 350.0)"><rect class="win-bloom" x="297.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="298.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="301.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="304.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="304.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="314.0,14.0 320.0,14.0 330.0,31.0 324.0,31.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="-126.0" cy="357.2" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="-148.1" cy="395.5" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="-222.1" cy="421.8" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M-90.9,350.5 L-368.1,510.5" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="-26.0,220.0 103.9,295.0 -259.8,505.0 -389.7,430.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="400 280 290 230">
+      <polygon class="room-unmonitored" points="103.9,340.0 355.1,485.0 155.9,600.0 -95.3,455.0"/>
+      <polygon class="floor-mat" points="103.9,340.0 355.1,485.0 155.9,600.0 -95.3,455.0" fill="url(#fp-mat-planks)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="400" y="486" width="281" height="15" fill="url(#fp-contact-s)"/><rect x="666" y="280" width="15" height="221" fill="url(#fp-contact-e)"/><rect x="400" y="280" width="281" height="15" fill="url(#fp-contact-n)"/><rect x="400" y="280" width="15" height="221" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="355.1,485.0 163.7,595.5 163.7,550.5 355.1,440.0"/>
+      <rect class="wall-shade" x="280" y="0" width="221" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="347.3,435.5 355.1,440.0 163.7,550.5 155.9,546.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-95.3,455.0 155.9,600.0 155.9,555.0 -95.3,410.0"/>
+      <rect class="wall-shade" x="400" y="0" width="290" height="45" transform="matrix(0.866 0.5 0 -1 -441.7 255.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="163.7,595.5 155.9,600.0 155.9,555.0 163.7,550.5"/>
+      <rect class="wall-shade" x="501" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-87.5,405.5 163.7,550.5 155.9,555.0 -95.3,410.0"/>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)"><rect class="win-bloom" x="367.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="368.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="371.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="374.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="374.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="384.0,14.0 390.0,14.0 400.0,31.0 394.0,31.0"/></g>
+    </g>
+    <g id="room-kitchen" class="room-group" data-name="Kitchen" data-floor="ground" data-rect="400 510 290 190" data-base="0">
+      <polygon class="room-bg" points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="312"/>
+      <polygon class="floor-mat" points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0" fill="url(#fp-mat-tiles)"/>
+      <polygon class="fx fx-mould-tint" points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0"/>
+      <polygon class="fx fx-cook" points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="400" y="676" width="281" height="15" fill="url(#fp-contact-s)"/><rect x="666" y="510" width="15" height="181" fill="url(#fp-contact-e)"/><rect x="400" y="510" width="281" height="15" fill="url(#fp-contact-n)"/><rect x="400" y="510" width="15" height="181" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-volume" points="-95.3,455.0 155.9,600.0 -8.7,695.0 -259.8,550.0"/>
+      <polygon class="wall wall-right" points="155.9,600.0 -0.9,690.5 -0.9,645.5 155.9,555.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="510" y="0" width="181" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="148.1,550.5 155.9,555.0 -0.9,645.5 -8.7,641.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="-259.8,550.0 -8.7,695.0 -8.7,650.0 -259.8,505.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="400" y="0" width="290" height="45" transform="matrix(0.866 0.5 0 -1 -606.2 350.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="-0.9,690.5 -8.7,695.0 -8.7,650.0 -0.9,645.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="691" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="-252.0,500.5 -0.9,645.5 -8.7,650.0 -259.8,505.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)"><rect class="win-bloom" x="552.0" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="553.5" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="556.0" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="559.0" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="559.0" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="569.0,14.0 575.0,14.0 585.0,31.0 579.0,31.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="-73.2" cy="525.8" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="-35.1" cy="564.2" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="-97.4" cy="562.8" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M-110.8,524.0 L145.3,628.4" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="-95.3,410.0 155.9,555.0 -8.7,650.0 -259.8,505.0"/>
+    </g>
+    <g class="room-static terrace" data-rect="690 280 310 370">
+      <polygon class="room-terrace" points="355.1,485.0 623.5,640.0 303.1,825.0 34.6,670.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="400 700 290 200">
+      <polygon class="room-unmonitored" points="-259.8,550.0 -8.7,695.0 -181.9,795.0 -433.0,650.0"/>
+      <polygon class="floor-mat" points="-259.8,550.0 -8.7,695.0 -181.9,795.0 -433.0,650.0" fill="url(#fp-mat-tiles)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="400" y="876" width="281" height="15" fill="url(#fp-contact-s)"/><rect x="666" y="700" width="15" height="191" fill="url(#fp-contact-e)"/><rect x="400" y="700" width="281" height="15" fill="url(#fp-contact-n)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="-8.7,695.0 -174.1,790.5 -174.1,745.5 -8.7,650.0"/>
+      <rect class="wall-shade" x="700" y="0" width="191" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-16.5,645.5 -8.7,650.0 -174.1,745.5 -181.9,741.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-433.0,650.0 -181.9,795.0 -181.9,750.0 -433.0,605.0"/>
+      <rect class="wall-shade" x="400" y="0" width="290" height="45" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="-174.1,790.5 -181.9,795.0 -181.9,750.0 -174.1,745.5"/>
+      <rect class="wall-shade" x="891" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 597.5 345.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-425.2,600.5 -174.1,745.5 -181.9,750.0 -433.0,605.0"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)"><rect class="win-bloom" x="444.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="446.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="448.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="451.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="451.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="461.5,14.0 467.5,14.0 477.5,31.0 471.5,31.0"/></g>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)"><rect class="win-bloom" x="589.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="591.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="593.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="596.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="596.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="606.5,14.0 612.5,14.0 622.5,31.0 616.5,31.0"/></g>
+    </g>
+    <g id="room-office" class="room-group" data-name="Home Office" data-floor="ground" data-rect="690 650 290 250" data-base="0">
+      <polygon class="room-bg" points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="330"/>
+      <polygon class="floor-mat" points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0" fill="url(#fp-mat-planks)"/>
+      <polygon class="fx fx-mould-tint" points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0"/>
+      <polygon class="fx fx-cook" points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 0.0)"><rect x="690" y="876" width="281" height="15" fill="url(#fp-contact-s)"/><rect x="956" y="650" width="15" height="241" fill="url(#fp-contact-e)"/><rect x="690" y="650" width="15" height="50" fill="url(#fp-contact-w)"/><rect x="690" y="700" width="15" height="191" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-volume" points="34.6,670.0 285.8,815.0 69.3,940.0 -181.9,795.0"/>
+      <polygon class="wall wall-right" points="285.8,815.0 77.1,935.5 77.1,890.5 285.8,770.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="650" y="0" width="241" height="45" transform="matrix(-0.866 0.5 0 -1 848.7 490.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="278.0,765.5 285.8,770.0 77.1,890.5 69.3,886.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="-181.9,795.0 69.3,940.0 69.3,895.0 -181.9,750.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="690" y="0" width="290" height="45" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="77.1,935.5 69.3,940.0 69.3,895.0 77.1,890.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="891" y="0" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 848.7 490.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="-174.1,745.5 77.1,890.5 69.3,895.0 -181.9,750.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)"><rect class="win-bloom" x="734.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="736.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="738.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="741.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="741.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="751.5,14.0 757.5,14.0 767.5,31.0 761.5,31.0"/></g>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -779.4 450.0)"><rect class="win-bloom" x="879.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="881.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="883.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="886.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="886.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="896.5,14.0 902.5,14.0 912.5,31.0 906.5,31.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 848.7 490.0)"><rect class="win-bloom" x="684.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="686.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="688.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="691.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="691.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="701.5,14.0 707.5,14.0 717.5,31.0 711.5,31.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 848.7 490.0)"><rect class="win-bloom" x="809.5" y="10.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="811.0" y="11.5" width="53.0" height="25.0"/><rect class="win-reveal" x="813.5" y="14.0" width="48.0" height="20.0"/><rect class="win-glass" x="816.5" y="14.0" width="45.0" height="17.0"/><rect class="win-glow" x="816.5" y="14.0" width="45.0" height="17.0"/><polygon class="win-streak" points="826.5,14.0 832.5,14.0 842.5,31.0 836.5,31.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="35.9" cy="752.8" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="66.2" cy="795.8" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="-3.9" cy="798.8" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M8.7,803.0 L203.5,690.5" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="34.6,625.0 285.8,770.0 69.3,895.0 -181.9,750.0"/>
+    </g>
+    <path class="silhouette" d="M-242.5,140.0 L-441.7,255.0 M-441.7,255.0 L-562.9,325.0 M-562.9,325.0 L-606.2,350.0 M251.1,145.0 L8.7,285.0 M-259.8,550.0 L-433.0,650.0 M710.1,420.0 L467.6,560.0 M710.1,365.0 L467.6,505.0 M285.8,825.0 L242.5,850.0 M285.8,770.0 L242.5,795.0 M242.5,850.0 L69.3,950.0 M242.5,795.0 L69.3,895.0 M623.5,644.0 L424.3,759.0 M623.5,640.0 L424.3,755.0 M424.3,759.0 L303.1,829.0 M424.3,755.0 L303.1,825.0 M251.1,145.0 L346.4,200.0 M346.4,200.0 L597.5,345.0 M597.5,345.0 L710.1,410.0 M-242.5,140.0 L-26.0,265.0 M-26.0,265.0 L8.7,285.0 M467.6,550.0 L606.2,630.0 M606.2,630.0 L623.5,640.0 M285.8,819.0 L303.1,829.0 M285.8,815.0 L303.1,825.0 M-606.2,360.0 L-389.7,485.0 M-606.2,305.0 L-389.7,430.0 M-389.7,485.0 L-355.1,505.0 M-389.7,430.0 L-355.1,450.0 M-355.1,505.0 L-259.8,560.0 M-355.1,450.0 L-259.8,505.0 M-433.0,660.0 L-181.9,805.0 M-433.0,605.0 L-181.9,750.0 M-181.9,805.0 L-69.3,870.0 M-181.9,750.0 L-69.3,815.0 M-69.3,870.0 L69.3,950.0 M-69.3,815.0 L69.3,895.0 M-606.2,360.0 L-606.2,305.0 M-259.8,560.0 L-259.8,505.0 M-433.0,660.0 L-433.0,605.0 M710.1,420.0 L710.1,365.0 M467.6,560.0 L467.6,505.0 M623.5,644.0 L623.5,640.0"/>
+    <rect class="interior-glow" clip-path="url(#fp-clip-ground)" x="-850" y="-700" width="1790" height="1700"/>
+  </g>
+  <g id="upper-floor" class="floor" data-floor="upper">
+    <path class="slab-side" d="M-606.2,-445.0 L-389.7,-320.0 L-389.7,-330.0 L-606.2,-455.0 Z M-26.0,-530.0 L-389.7,-320.0 L-389.7,-330.0 L-26.0,-540.0 Z M147.2,-480.0 L666.8,-180.0 L666.8,-190.0 L147.2,-490.0 Z M866.0,-295.0 L666.8,-180.0 L666.8,-190.0 L866.0,-305.0 Z M-199.2,-430.0 L-69.3,-355.0 L-69.3,-365.0 L-199.2,-440.0 Z M147.2,-480.0 L-69.3,-355.0 L-69.3,-365.0 L147.2,-490.0 Z M-424.3,-300.0 L-294.4,-225.0 L-294.4,-235.0 L-424.3,-310.0 Z M-69.3,-355.0 L-294.4,-225.0 L-294.4,-235.0 L-69.3,-365.0 Z M-381.0,-175.0 L-225.2,-85.0 L-225.2,-95.0 L-381.0,-185.0 Z M303.1,-390.0 L-225.2,-85.0 L-225.2,-95.0 L303.1,-400.0 Z M-225.2,-85.0 L-121.2,-25.0 L-121.2,-35.0 L-225.2,-95.0 Z M407.0,-330.0 L-121.2,-25.0 L-121.2,-35.0 L407.0,-340.0 Z M294.4,-265.0 L554.2,-115.0 L554.2,-125.0 L294.4,-275.0 Z M666.8,-180.0 L554.2,-115.0 L554.2,-125.0 L666.8,-190.0 Z M77.9,-140.0 L337.7,10.0 L337.7,0.0 L77.9,-150.0 Z M554.2,-115.0 L337.7,10.0 L337.7,0.0 L554.2,-125.0 Z M-121.2,-25.0 L138.6,125.0 L138.6,115.0 L-121.2,-35.0 Z M337.7,10.0 L138.6,125.0 L138.6,115.0 L337.7,0.0 Z"/>
+    <g class="room-static roof" data-rect="0 280 250 420">
+      <polygon class="room-roof" points="-242.5,-665.0 -26.0,-540.0 -389.7,-330.0 -606.2,-455.0"/>
+    </g>
+    <g id="room-parents_room" class="room-group" data-name="Parents Room" data-floor="upper" data-rect="400 0 600 230" data-base="805">
+      <polygon class="room-bg" points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="330"/>
+      <polygon class="floor-mat" points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0" fill="url(#fp-mat-planks)"/>
+      <polygon class="fx fx-mould-tint" points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0"/>
+      <polygon class="fx fx-cook" points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="400" y="206" width="591" height="15" fill="url(#fp-contact-s)"/><rect x="976" y="0" width="15" height="221" fill="url(#fp-contact-e)"/></g>
+      <polygon class="room-volume" points="346.4,-605.0 866.0,-305.0 666.8,-190.0 147.2,-490.0"/>
+      <polygon class="wall wall-right" points="866.0,-305.0 674.6,-194.5 674.6,-239.5 866.0,-350.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="0" y="805" width="221" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="858.2,-354.5 866.0,-350.0 674.6,-239.5 666.8,-244.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="147.2,-490.0 666.8,-190.0 666.8,-235.0 147.2,-535.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="400" y="805" width="600" height="45" transform="matrix(0.866 0.5 0 -1 -199.2 115.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="674.6,-194.5 666.8,-190.0 666.8,-235.0 674.6,-239.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="221" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="155.0,-539.5 674.6,-239.5 666.8,-235.0 147.2,-535.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)"><rect class="win-bloom" x="87.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="88.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="91.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="94.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="94.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="104.0,819.0 110.0,819.0 120.0,836.0 114.0,836.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="448.6" cy="-472.0" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="548.6" cy="-391.8" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="440.8" cy="-413.5" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M466.8,-401.5 L649.5,-507.0" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="346.4,-650.0 866.0,-350.0 666.8,-235.0 147.2,-535.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="250 230 150 250">
+      <polygon class="room-unmonitored" points="17.3,-565.0 147.2,-490.0 -69.3,-365.0 -199.2,-440.0"/>
+      <polygon class="floor-mat" points="17.3,-565.0 147.2,-490.0 -69.3,-365.0 -199.2,-440.0" fill="url(#fp-mat-tiles)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="250" y="456" width="141" height="15" fill="url(#fp-contact-s)"/><rect x="376" y="230" width="15" height="241" fill="url(#fp-contact-e)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="147.2,-490.0 -61.5,-369.5 -61.5,-414.5 147.2,-535.0"/>
+      <rect class="wall-shade" x="230" y="805" width="241" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="139.4,-539.5 147.2,-535.0 -61.5,-414.5 -69.3,-419.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-199.2,-440.0 -69.3,-365.0 -69.3,-410.0 -199.2,-485.0"/>
+      <rect class="wall-shade" x="250" y="805" width="150" height="45" transform="matrix(0.866 0.5 0 -1 -415.7 240.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="-61.5,-369.5 -69.3,-365.0 -69.3,-410.0 -61.5,-414.5"/>
+      <rect class="wall-shade" x="471" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-191.4,-489.5 -61.5,-414.5 -69.3,-410.0 -199.2,-485.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="400 230 180 610">
+      <polygon class="room-unmonitored" points="147.2,-490.0 303.1,-400.0 -225.2,-95.0 -381.0,-185.0"/>
+      <polygon class="floor-mat" points="147.2,-490.0 303.1,-400.0 -225.2,-95.0 -381.0,-185.0" fill="url(#fp-mat-planks)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="400" y="816" width="171" height="15" fill="url(#fp-contact-s)"/><rect x="556" y="230" width="15" height="601" fill="url(#fp-contact-e)"/><rect x="400" y="230" width="171" height="15" fill="url(#fp-contact-n)"/><rect x="400" y="230" width="15" height="250" fill="url(#fp-contact-w)"/><rect x="400" y="480" width="15" height="260" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="303.1,-400.0 -217.4,-99.5 -217.4,-144.5 303.1,-445.0"/>
+      <rect class="wall-shade" x="230" y="805" width="601" height="45" transform="matrix(-0.866 0.5 0 -1 502.3 290.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="295.3,-449.5 303.1,-445.0 -217.4,-144.5 -225.2,-149.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-381.0,-185.0 -225.2,-95.0 -225.2,-140.0 -381.0,-230.0"/>
+      <rect class="wall-shade" x="400" y="805" width="180" height="45" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="-217.4,-99.5 -225.2,-95.0 -225.2,-140.0 -217.4,-144.5"/>
+      <rect class="wall-shade" x="831" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 502.3 290.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-373.2,-234.5 -217.4,-144.5 -225.2,-140.0 -381.0,-230.0"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)"><rect class="win-bloom" x="462.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="463.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="466.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="469.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="469.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="479.0,819.0 485.0,819.0 495.0,836.0 489.0,836.0"/></g>
+    </g>
+    <g id="room-bathroom" class="room-group" data-name="Bathroom" data-floor="upper" data-rect="250 480 150 260" data-base="805">
+      <polygon class="room-bg" points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="260"/>
+      <polygon class="floor-mat" points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0" fill="url(#fp-mat-tiles)"/>
+      <polygon class="fx fx-mould-tint" points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0"/>
+      <polygon class="fx fx-cook" points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="250" y="716" width="141" height="15" fill="url(#fp-contact-s)"/><rect x="376" y="480" width="15" height="251" fill="url(#fp-contact-e)"/><rect x="250" y="480" width="141" height="15" fill="url(#fp-contact-n)"/></g>
+      <polygon class="room-volume" points="-199.2,-440.0 -69.3,-365.0 -294.4,-235.0 -424.3,-310.0"/>
+      <polygon class="wall wall-right" points="-69.3,-365.0 -286.6,-239.5 -286.6,-284.5 -69.3,-410.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="480" y="805" width="251" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="-77.1,-414.5 -69.3,-410.0 -286.6,-284.5 -294.4,-289.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="-424.3,-310.0 -294.4,-235.0 -294.4,-280.0 -424.3,-355.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="250" y="805" width="150" height="45" transform="matrix(0.866 0.5 0 -1 -640.8 370.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="-286.6,-239.5 -294.4,-235.0 -294.4,-280.0 -286.6,-284.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="731" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 346.4 200.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="-416.5,-359.5 -286.6,-284.5 -294.4,-280.0 -424.3,-355.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -640.8 370.0)"><rect class="win-bloom" x="297.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="298.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="301.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="304.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="304.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="314.0,819.0 320.0,819.0 330.0,836.0 324.0,836.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="-243.8" cy="-379.8" rx="78" ry="36"/><ellipse class="haze-puff p1" cx="-245.1" cy="-353.5" rx="78" ry="36"/><ellipse class="haze-puff p2" cx="-298.3" cy="-339.2" rx="78" ry="36"/></g>
+      <path class="fx fx-air" d="M-220.8,-349.5 L-355.1,-427.0" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="-199.2,-485.0 -69.3,-410.0 -294.4,-280.0 -424.3,-355.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="580 230 120 610">
+      <polygon class="room-unmonitored" points="303.1,-400.0 407.0,-340.0 -121.2,-35.0 -225.2,-95.0"/>
+      <polygon class="floor-mat" points="303.1,-400.0 407.0,-340.0 -121.2,-35.0 -225.2,-95.0" fill="url(#fp-mat-planks)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="580" y="816" width="111" height="15" fill="url(#fp-contact-s)"/><rect x="676" y="230" width="15" height="601" fill="url(#fp-contact-e)"/><rect x="580" y="230" width="111" height="15" fill="url(#fp-contact-n)"/><rect x="580" y="230" width="15" height="601" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="407.0,-340.0 -113.4,-39.5 -113.4,-84.5 407.0,-385.0"/>
+      <rect class="wall-shade" x="230" y="805" width="601" height="45" transform="matrix(-0.866 0.5 0 -1 606.2 350.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="399.2,-389.5 407.0,-385.0 -113.4,-84.5 -121.2,-89.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-225.2,-95.0 -121.2,-35.0 -121.2,-80.0 -225.2,-140.0"/>
+      <rect class="wall-shade" x="580" y="805" width="120" height="45" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="-113.4,-39.5 -121.2,-35.0 -121.2,-80.0 -113.4,-84.5"/>
+      <rect class="wall-shade" x="831" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 606.2 350.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-217.4,-144.5 -113.4,-84.5 -121.2,-80.0 -225.2,-140.0"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)"><rect class="win-bloom" x="612.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="613.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="616.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="619.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="619.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="629.0,819.0 635.0,819.0 645.0,836.0 639.0,836.0"/></g>
+    </g>
+    <g id="room-ironing_room" class="room-group" data-name="Ironing Room" data-floor="upper" data-rect="700 230 300 130" data-base="805">
+      <polygon class="room-bg" points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="225"/>
+      <polygon class="floor-mat" points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0" fill="url(#fp-mat-planks)"/>
+      <polygon class="fx fx-mould-tint" points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0"/>
+      <polygon class="fx fx-cook" points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="700" y="336" width="291" height="15" fill="url(#fp-contact-s)"/><rect x="976" y="230" width="15" height="121" fill="url(#fp-contact-e)"/><rect x="700" y="230" width="291" height="15" fill="url(#fp-contact-n)"/><rect x="700" y="230" width="15" height="121" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-volume" points="407.0,-340.0 666.8,-190.0 554.2,-125.0 294.4,-275.0"/>
+      <polygon class="wall wall-right" points="666.8,-190.0 562.0,-129.5 562.0,-174.5 666.8,-235.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="230" y="805" width="121" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="659.0,-239.5 666.8,-235.0 562.0,-174.5 554.2,-179.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="294.4,-275.0 554.2,-125.0 554.2,-170.0 294.4,-320.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="700" y="805" width="300" height="45" transform="matrix(0.866 0.5 0 -1 -311.8 180.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="562.0,-129.5 554.2,-125.0 554.2,-170.0 562.0,-174.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="351" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="302.2,-324.5 562.0,-174.5 554.2,-170.0 294.4,-320.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)"><rect class="win-bloom" x="267.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="268.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="271.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="274.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="274.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="284.0,819.0 290.0,819.0 300.0,836.0 294.0,836.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="452.9" cy="-279.5" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="501.0" cy="-244.2" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="445.1" cy="-251.0" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M428.7,-289.5 L653.8,-159.5" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="407.0,-385.0 666.8,-235.0 554.2,-170.0 294.4,-320.0"/>
+    </g>
+    <g id="room-teen_room" class="room-group" data-name="Teen Room" data-floor="upper" data-rect="700 360 300 250" data-base="805">
+      <polygon class="room-bg" points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0" fill="#f8fafc" stroke="#94a3b8" data-fit-width="330"/>
+      <polygon class="floor-mat" points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0" fill="url(#fp-mat-planks)"/>
+      <polygon class="fx fx-mould-tint" points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0"/>
+      <polygon class="fx fx-cook" points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="700" y="586" width="291" height="15" fill="url(#fp-contact-s)"/><rect x="976" y="360" width="15" height="241" fill="url(#fp-contact-e)"/><rect x="700" y="360" width="291" height="15" fill="url(#fp-contact-n)"/><rect x="700" y="360" width="15" height="241" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-volume" points="294.4,-275.0 554.2,-125.0 337.7,0.0 77.9,-150.0"/>
+      <polygon class="wall wall-right" points="554.2,-125.0 345.5,-4.5 345.5,-49.5 554.2,-170.0" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="360" y="805" width="241" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="546.4,-174.5 554.2,-170.0 345.5,-49.5 337.7,-54.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <polygon class="wall wall-left" points="77.9,-150.0 337.7,0.0 337.7,-45.0 77.9,-195.0" fill="#dbe1e8" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="700" y="805" width="300" height="45" transform="matrix(0.866 0.5 0 -1 -528.3 305.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-right" points="345.5,-4.5 337.7,0.0 337.7,-45.0 345.5,-49.5" fill="#cdd5df" stroke="#94a3b8"/>
+      <rect class="wall-shade" x="601" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="wall wall-cap" points="85.7,-199.5 345.5,-49.5 337.7,-45.0 77.9,-195.0" fill="#f8fafc" stroke="#94a3b8"/>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)"><rect class="win-bloom" x="394.5" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="396.0" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="398.5" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="401.5" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="401.5" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="411.5,819.0 417.5,819.0 427.5,836.0 421.5,836.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)"><rect class="win-bloom" x="519.5" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="521.0" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="523.5" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="526.5" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="526.5" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="536.5,819.0 542.5,819.0 552.5,836.0 546.5,836.0"/></g>
+      <g class="fx fx-haze" filter="url(#fp-blur)"><ellipse class="haze-puff p0" cx="298.8" cy="-190.5" rx="80" ry="36"/><ellipse class="haze-puff p1" cx="331.2" cy="-146.2" rx="80" ry="36"/><ellipse class="haze-puff p2" cx="259.8" cy="-144.0" rx="80" ry="36"/></g>
+      <path class="fx fx-air" d="M264.1,-194.5 L489.3,-64.5" marker-end="url(#fp-arrow)"/>
+      <polygon class="fx fx-mould-outline" points="294.4,-320.0 554.2,-170.0 337.7,-45.0 77.9,-195.0"/>
+    </g>
+    <g class="room-static unmonitored" data-rect="700 610 300 230">
+      <polygon class="room-unmonitored" points="77.9,-150.0 337.7,0.0 138.6,115.0 -121.2,-35.0"/>
+      <polygon class="floor-mat" points="77.9,-150.0 337.7,0.0 138.6,115.0 -121.2,-35.0" fill="url(#fp-mat-planks)"/>
+      <g class="contact" transform="matrix(0.866 0.5 -0.866 0.5 0 -805.0)"><rect x="700" y="816" width="291" height="15" fill="url(#fp-contact-s)"/><rect x="976" y="610" width="15" height="221" fill="url(#fp-contact-e)"/><rect x="700" y="610" width="291" height="15" fill="url(#fp-contact-n)"/><rect x="700" y="610" width="15" height="221" fill="url(#fp-contact-w)"/></g>
+      <polygon class="room-unmonitored wall-static wall-right" points="337.7,0.0 146.4,110.5 146.4,65.5 337.7,-45.0"/>
+      <rect class="wall-shade" x="610" y="805" width="221" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="329.9,-49.5 337.7,-45.0 146.4,65.5 138.6,61.0"/>
+      <polygon class="room-unmonitored wall-static wall-left" points="-121.2,-35.0 138.6,115.0 138.6,70.0 -121.2,-80.0"/>
+      <rect class="wall-shade" x="700" y="805" width="300" height="45" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-right" points="146.4,110.5 138.6,115.0 138.6,70.0 146.4,65.5"/>
+      <rect class="wall-shade" x="831" y="805" width="9" height="45" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)" fill="url(#fp-wall-grad)"/>
+      <polygon class="room-unmonitored wall-static wall-cap" points="-113.4,-84.5 146.4,65.5 138.6,70.0 -121.2,-80.0"/>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)"><rect class="win-bloom" x="747.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="748.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="751.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="754.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="754.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="764.0,819.0 770.0,819.0 780.0,836.0 774.0,836.0"/></g>
+      <g class="window" transform="matrix(0.866 0.5 0 -1 -727.4 420.0)"><rect class="win-bloom" x="897.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="898.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="901.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="904.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="904.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="914.0,819.0 920.0,819.0 930.0,836.0 924.0,836.0"/></g>
+      <g class="window" transform="matrix(-0.866 0.5 0 -1 866.0 500.0)"><rect class="win-bloom" x="697.0" y="815.0" width="56.0" height="28.0" filter="url(#fp-win-bloom)"/><rect class="win-frame" x="698.5" y="816.5" width="53.0" height="25.0"/><rect class="win-reveal" x="701.0" y="819.0" width="48.0" height="20.0"/><rect class="win-glass" x="704.0" y="819.0" width="45.0" height="17.0"/><rect class="win-glow" x="704.0" y="819.0" width="45.0" height="17.0"/><polygon class="win-streak" points="714.0,819.0 720.0,819.0 730.0,836.0 724.0,836.0"/></g>
+    </g>
+    <polygon class="t6-plate" points="-143.8,-480.0 -202.6,-446.0 -202.6,-476.0 -143.8,-510.0"/>
+    <path class="silhouette" d="M-242.5,-665.0 L-311.8,-625.0 M-311.8,-625.0 L-415.7,-565.0 M-415.7,-565.0 L-528.3,-500.0 M-528.3,-500.0 L-606.2,-455.0 M17.3,-565.0 L-26.0,-540.0 M-389.7,-330.0 L-424.3,-310.0 M346.4,-605.0 L147.2,-490.0 M-294.4,-235.0 L-381.0,-185.0 M866.0,-295.0 L666.8,-180.0 M866.0,-350.0 L666.8,-235.0 M666.8,-180.0 L623.5,-155.0 M666.8,-235.0 L623.5,-210.0 M623.5,-155.0 L554.2,-115.0 M623.5,-210.0 L554.2,-170.0 M554.2,-115.0 L450.3,-55.0 M554.2,-170.0 L450.3,-110.0 M450.3,-55.0 L337.7,10.0 M450.3,-110.0 L337.7,-45.0 M337.7,10.0 L259.8,55.0 M337.7,-45.0 L259.8,0.0 M259.8,55.0 L225.2,75.0 M259.8,0.0 L225.2,20.0 M225.2,75.0 L138.6,125.0 M225.2,20.0 L138.6,70.0 M346.4,-605.0 L502.3,-515.0 M502.3,-515.0 L606.2,-455.0 M606.2,-455.0 L866.0,-305.0 M17.3,-565.0 L147.2,-490.0 M-242.5,-665.0 L-26.0,-540.0 M-606.2,-445.0 L-389.7,-320.0 M-606.2,-455.0 L-389.7,-330.0 M-424.3,-300.0 L-294.4,-225.0 M-424.3,-355.0 L-294.4,-280.0 M-381.0,-175.0 L-225.2,-85.0 M-381.0,-230.0 L-225.2,-140.0 M-225.2,-85.0 L-121.2,-25.0 M-225.2,-140.0 L-121.2,-80.0 M-121.2,-25.0 L138.6,125.0 M-121.2,-80.0 L138.6,70.0 M-606.2,-445.0 L-606.2,-455.0 M-389.7,-320.0 L-389.7,-330.0 M-424.3,-300.0 L-424.3,-355.0 M-294.4,-225.0 L-294.4,-280.0 M-381.0,-175.0 L-381.0,-230.0 M866.0,-295.0 L866.0,-350.0"/>
+    <rect class="interior-glow" clip-path="url(#fp-clip-upper)" x="-850" y="-700" width="1790" height="1700"/>
+  </g>
+  <rect id="fp-daylight-tint" x="-850" y="-700" width="1790" height="1700"/>
+  <g id="fp-labels" aria-hidden="true">
+    <g id="labels-ground" class="label-floor" data-floor="ground">
+      <text class="floor-title" x="-700.2" y="220.0">GROUND FLOOR</text>
+      <g class="static-label"><text class="unmonitored-text" x="-316.1" y="277.0" text-anchor="middle">Garage</text><text class="unmonitored-text unmonitored-note" x="-316.1" y="299.0" text-anchor="middle">(not monitored)</text></g>
+      <g id="label-living_room" class="room-label" data-room="living_room"><text class="room-title" x="359.4" y="266.5" text-anchor="middle">Living Room</text><text id="metric-living_room" class="room-metric" x="359.4" y="294.5" text-anchor="middle">-- °C | -- %</text><text id="badge-living_room" class="room-state-badge" x="359.4" y="318.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-living_room" class="room-alert-icon" x="359.4" y="344.5" text-anchor="middle"></text></g>
+      <g id="label-laundry" class="room-label" data-room="laundry"><text class="room-title" x="-142.9" y="326.5" text-anchor="middle">Laundry</text><text id="metric-laundry" class="room-metric" x="-142.9" y="354.5" text-anchor="middle">-- °C | -- %</text><text id="badge-laundry" class="room-state-badge" x="-142.9" y="378.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-laundry" class="room-alert-icon" x="-142.9" y="404.5" text-anchor="middle"></text></g>
+      <g class="static-label"><text class="unmonitored-text" x="129.9" y="439.5" text-anchor="middle">Dining Area</text><text class="unmonitored-text unmonitored-note" x="129.9" y="461.5" text-anchor="middle">(shared air)</text></g>
+      <g id="label-kitchen" class="room-label" data-room="kitchen"><text class="room-title" x="-52.0" y="494.0" text-anchor="middle">Kitchen</text><text id="metric-kitchen" class="room-metric" x="-52.0" y="522.0" text-anchor="middle">-- °C | -- %</text><text id="badge-kitchen" class="room-state-badge" x="-52.0" y="546.0" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-kitchen" class="room-alert-icon" x="-52.0" y="572.0" text-anchor="middle"></text></g>
+      <g class="static-label"><text class="unmonitored-text" x="329.1" y="647.0" text-anchor="middle">Terrace</text><text class="unmonitored-text unmonitored-note" x="329.1" y="669.0" text-anchor="middle">(outdoor deck)</text></g>
+      <g class="static-label"><text class="unmonitored-text" x="-220.8" y="642.0" text-anchor="middle">Entrance + WC</text><text class="unmonitored-text unmonitored-note" x="-220.8" y="664.0" text-anchor="middle">(not monitored)</text></g>
+      <g id="label-office" class="room-label" data-room="office"><text class="room-title" x="52.0" y="724.0" text-anchor="middle">Home Office</text><text id="metric-office" class="room-metric" x="52.0" y="752.0" text-anchor="middle">-- °C | -- %</text><text id="badge-office" class="room-state-badge" x="52.0" y="776.0" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-office" class="room-alert-icon" x="52.0" y="802.0" text-anchor="middle"></text></g>
+      <text class="compass-n" x="-761.9" y="446.6" text-anchor="middle">N</text>
+    </g>
+    <g id="labels-upper" class="label-floor" data-floor="upper">
+      <text class="floor-title" x="-630.9" y="-204.0">UPPER FLOOR</text>
+      <g class="static-label"><text class="unmonitored-text" x="-316.1" y="-505.5" text-anchor="middle">Flat roof</text><text class="unmonitored-text unmonitored-note" x="-316.1" y="-483.5" text-anchor="middle">(over garage)</text></g>
+      <g id="label-parents_room" class="room-label" data-room="parents_room"><text class="room-title" x="506.6" y="-478.5" text-anchor="middle">Parents Room</text><text id="metric-parents_room" class="room-metric" x="506.6" y="-450.5" text-anchor="middle">-- °C | -- %</text><text id="badge-parents_room" class="room-state-badge" x="506.6" y="-426.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-parents_room" class="room-alert-icon" x="506.6" y="-400.5" text-anchor="middle"></text></g>
+      <g class="static-label"><text class="unmonitored-text" x="-26.0" y="-495.5" text-anchor="middle">Bathroom 2</text><text class="unmonitored-text unmonitored-note" x="-26.0" y="-473.5" text-anchor="middle">(not monitored)</text></g>
+      <g class="static-label"><text class="unmonitored-text" x="-39.0" y="-323.0" text-anchor="middle">Landing</text><text class="unmonitored-text unmonitored-note" x="-39.0" y="-301.0" text-anchor="middle">(stairs)</text></g>
+      <g id="label-bathroom" class="room-label" data-room="bathroom"><text class="room-title" x="-246.8" y="-418.5" text-anchor="middle">Bathroom</text><text id="metric-bathroom" class="room-metric" x="-246.8" y="-390.5" text-anchor="middle">-- °C | -- %</text><text id="badge-bathroom" class="room-state-badge" x="-246.8" y="-366.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-bathroom" class="room-alert-icon" x="-246.8" y="-340.5" text-anchor="middle"></text></g>
+      <g class="static-label"><text class="unmonitored-text" x="90.9" y="-248.0" text-anchor="middle">Corridor</text></g>
+      <g id="label-ironing_room" class="room-label" data-room="ironing_room"><text class="room-title" x="480.6" y="-313.5" text-anchor="middle">Ironing Room</text><text id="metric-ironing_room" class="room-metric" x="480.6" y="-285.5" text-anchor="middle">-- °C | -- %</text><text id="badge-ironing_room" class="room-state-badge" x="480.6" y="-261.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-ironing_room" class="room-alert-icon" x="480.6" y="-235.5" text-anchor="middle"></text></g>
+      <g id="label-teen_room" class="room-label" data-room="teen_room"><text class="room-title" x="316.1" y="-218.5" text-anchor="middle">Teen Room</text><text id="metric-teen_room" class="room-metric" x="316.1" y="-190.5" text-anchor="middle">-- °C | -- %</text><text id="badge-teen_room" class="room-state-badge" x="316.1" y="-166.5" text-anchor="middle" fill="#475569">NORMAL</text><text id="icons-teen_room" class="room-alert-icon" x="316.1" y="-140.5" text-anchor="middle"></text></g>
+      <g class="static-label"><text class="unmonitored-text" x="108.2" y="-48.0" text-anchor="middle">Room 3</text><text class="unmonitored-text unmonitored-note" x="108.2" y="-26.0" text-anchor="middle">(not monitored)</text></g>
+      <g class="t6-label"><path class="t6-leader" d="M-173.2,-478.0 L-377.2,-622.0"/><rect class="t6-card" x="-573.2" y="-668.0" width="196" height="92" rx="10"/><text class="t6-title" x="-475.2" y="-642.0" text-anchor="middle">OUTSIDE (N) · T6</text><text id="metric-outside_north" class="t6-metric" x="-475.2" y="-614.0" text-anchor="middle">-- °C</text><text id="metric-outside_rh" class="t6-metric" x="-475.2" y="-588.0" text-anchor="middle">-- %</text></g>
+    </g>
+  </g>
+</svg>

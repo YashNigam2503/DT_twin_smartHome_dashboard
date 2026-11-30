@@ -1,0 +1,56 @@
+comfort:
+  low_celsius: 18.0
+  high_celsius: 24.0
+  hysteresis_celsius: 0.5
+
+humidity:
+  dry_percent: 30.0
+  humid_percent: 70.0
+  hysteresis_percent: 3.0
+
+ventilate:
+  humidity_threshold: 70.0
+  consecutive_minutes: 60
+
+mould_risk:
+  humidity_threshold: 70.0
+  window_hours: 24
+  share_threshold: 0.10
+  shower_mute_extra_minutes: 60
+
+house_energy:
+  night_start_hour: 23
+  night_end_hour: 6
+  default_night_baseline_wh: 60.0
+  active_percentile: 75
+
+sensor_health:
+  stale_cadence_multiplier: 2.0
+  outside_humidity_min: 1.0
+  outside_humidity_max: 99.9
+
+events:
+  shower:
+    room: "bathroom"
+    sensor_id: "bathroom/humidity"
+    rise_points: 8.0
+    rise_window_minutes: 20
+    end_return_points: 5.0
+    max_duration_minutes: 120
+  cooking:
+    room: "kitchen"
+    sensor_id: "kitchen/humidity"
+    rise_points: 5.0
+    rise_window_minutes: 20
+    end_return_points: 5.0
+    max_duration_minutes: 120
+  high_usage_alert:
+    min_gap_minutes: 60
+
+drift_monitor:
+  watch_ratio: 1.25
+  drift_ratio: 1.50
+  drift_duration_hours: 24
+  cooldown_days: 3
+  weekly_retrain_days: 7
+

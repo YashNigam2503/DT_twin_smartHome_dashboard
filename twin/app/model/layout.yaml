@@ -1,0 +1,128 @@
+house:
+  name: "Stambruges Passive House"
+  area_total_m2: 280
+  area_heated_m2: 220
+  location: "Stambruges, Belgium"
+
+floors:
+  ground:
+    name: "Ground Floor"
+    level: 0
+    monitored_rooms:
+      - kitchen
+      - living_room
+      - laundry
+      - office
+    unmonitored_rooms:
+      - dining_area
+      - garage
+      - entrance_hall
+  upper:
+    name: "Upper Floor"
+    level: 1
+    monitored_rooms:
+      - parents_room
+      - ironing_room
+      - teen_room
+      - bathroom
+    unmonitored_rooms:
+      - room_1
+      - room_3
+      - game_room
+      - second_bathroom
+      - landing
+
+rooms:
+  kitchen:
+    name: "Kitchen"
+    floor: "ground"
+    is_wet_room: true
+    sensors:
+      temperature: "kitchen/temperature"
+      humidity: "kitchen/humidity"
+  living_room:
+    name: "Living Room"
+    floor: "ground"
+    is_wet_room: false
+    sensors:
+      temperature: "living_room/temperature"
+      humidity: "living_room/humidity"
+  laundry:
+    name: "Laundry Room"
+    floor: "ground"
+    is_wet_room: true
+    sensors:
+      temperature: "laundry/temperature"
+      humidity: "laundry/humidity"
+  office:
+    name: "Home Office"
+    floor: "ground"
+    is_wet_room: false
+    sensors:
+      temperature: "office/temperature"
+      humidity: "office/humidity"
+  bathroom:
+    name: "Bathroom"
+    floor: "upper"
+    is_wet_room: true
+    sensors:
+      temperature: "bathroom/temperature"
+      humidity: "bathroom/humidity"
+  ironing_room:
+    name: "Ironing Room"
+    floor: "upper"
+    is_wet_room: false
+    sensors:
+      temperature: "ironing_room/temperature"
+      humidity: "ironing_room/humidity"
+  teen_room:
+    name: "Teenager Room"
+    floor: "upper"
+    is_wet_room: false
+    sensors:
+      temperature: "teen_room/temperature"
+      humidity: "teen_room/humidity"
+  parents_room:
+    name: "Parents Room"
+    floor: "upper"
+    is_wet_room: false
+    sensors:
+      temperature: "parents_room/temperature"
+      humidity: "parents_room/humidity"
+
+relations:
+  # Shared air, no wall
+  - type: "open_to"
+    from_room: "kitchen"
+    to_room: "living_room"
+    description: "Open plan living and kitchen area via dining space"
+
+  # Physical shared wall
+  - type: "shares_wall"
+    from_room: "laundry"
+    to_room: "kitchen"
+    description: "Laundry adjacent to kitchen/dining area"
+  - type: "shares_wall"
+    from_room: "parents_room"
+    to_room: "ironing_room"
+    description: "Upper floor adjoining wall"
+  - type: "shares_wall"
+    from_room: "ironing_room"
+    to_room: "teen_room"
+    description: "Upper floor adjoining wall"
+
+  # Corridor / Hallway connections
+  - type: "connected_via_unmonitored"
+    from_room: "office"
+    to_room: "entrance_hall"
+    description: "Office is a separate block reached through entrance hall"
+  - type: "connected_via_unmonitored"
+    from_room: "bathroom"
+    to_room: "landing"
+    description: "Monitored small bathroom across landing from bedrooms"
+
+outside_exposure:
+  north_sensor: "outside_north/temperature"
+  north_humidity_sensor: "outside_north/humidity"
+  location: "Mounted outside on north side above garage roof"
+

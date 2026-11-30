@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.db
+*.sqlite3
+data/*.db
+.coverage
+htmlcov/
+.DS_Store
+desktop.ini
+
+# Generated output
+dashboard/.screens/
+graphify-out/
+
+# SQLite temp files
+*.db-journal
+
+# Duplicate of data/energydata_complete.csv
+/energydata_complete.csv
+
+# Local settings (commit .env.example instead)
+.env
+
+
+

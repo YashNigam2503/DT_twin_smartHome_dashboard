@@ -1,0 +1,190 @@
+sensors:
+  - column: Appliances
+    sensor_id: energy/appliances
+    topic: home/sensors/energy/appliances
+    location: whole house
+    quantity: appliances
+    unit: Wh
+    cadence: 10
+  - column: lights
+    sensor_id: energy/lights
+    topic: home/sensors/energy/lights
+    location: whole house
+    quantity: lights
+    unit: Wh
+    cadence: 10
+  - column: T1
+    sensor_id: kitchen/temperature
+    topic: home/sensors/kitchen/temperature
+    location: kitchen
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_1
+    sensor_id: kitchen/humidity
+    topic: home/sensors/kitchen/humidity
+    location: kitchen
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T2
+    sensor_id: living_room/temperature
+    topic: home/sensors/living_room/temperature
+    location: living room
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_2
+    sensor_id: living_room/humidity
+    topic: home/sensors/living_room/humidity
+    location: living room
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T3
+    sensor_id: laundry/temperature
+    topic: home/sensors/laundry/temperature
+    location: laundry room
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_3
+    sensor_id: laundry/humidity
+    topic: home/sensors/laundry/humidity
+    location: laundry room
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T4
+    sensor_id: office/temperature
+    topic: home/sensors/office/temperature
+    location: office
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_4
+    sensor_id: office/humidity
+    topic: home/sensors/office/humidity
+    location: office
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T5
+    sensor_id: bathroom/temperature
+    topic: home/sensors/bathroom/temperature
+    location: bathroom
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_5
+    sensor_id: bathroom/humidity
+    topic: home/sensors/bathroom/humidity
+    location: bathroom
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T6
+    sensor_id: outside_north/temperature
+    topic: home/sensors/outside_north/temperature
+    location: outside, north wall
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_6
+    sensor_id: outside_north/humidity
+    topic: home/sensors/outside_north/humidity
+    location: outside, north wall
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T7
+    sensor_id: ironing_room/temperature
+    topic: home/sensors/ironing_room/temperature
+    location: ironing room
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_7
+    sensor_id: ironing_room/humidity
+    topic: home/sensors/ironing_room/humidity
+    location: ironing room
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T8
+    sensor_id: teen_room/temperature
+    topic: home/sensors/teen_room/temperature
+    location: teenager room
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_8
+    sensor_id: teen_room/humidity
+    topic: home/sensors/teen_room/humidity
+    location: teenager room
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T9
+    sensor_id: parents_room/temperature
+    topic: home/sensors/parents_room/temperature
+    location: parents room
+    quantity: temperature
+    unit: "°C"
+    cadence: 10
+  - column: RH_9
+    sensor_id: parents_room/humidity
+    topic: home/sensors/parents_room/humidity
+    location: parents room
+    quantity: humidity
+    unit: "%"
+    cadence: 10
+  - column: T_out
+    sensor_id: weather/temperature
+    topic: home/sensors/weather/temperature
+    location: Chièvres airport station
+    quantity: temperature
+    unit: "°C"
+    cadence: 60
+    hourly_only: true
+  - column: Press_mm_hg
+    sensor_id: weather/pressure
+    topic: home/sensors/weather/pressure
+    location: Chièvres airport station
+    quantity: pressure
+    unit: mmHg
+    cadence: 60
+    hourly_only: true
+  - column: RH_out
+    sensor_id: weather/humidity
+    topic: home/sensors/weather/humidity
+    location: Chièvres airport station
+    quantity: humidity
+    unit: "%"
+    cadence: 60
+    hourly_only: true
+  - column: Windspeed
+    sensor_id: weather/windspeed
+    topic: home/sensors/weather/windspeed
+    location: Chièvres airport station
+    quantity: windspeed
+    unit: m/s
+    cadence: 60
+    hourly_only: true
+  - column: Visibility
+    sensor_id: weather/visibility
+    topic: home/sensors/weather/visibility
+    location: Chièvres airport station
+    quantity: visibility
+    unit: km
+    cadence: 60
+    hourly_only: true
+  - column: Tdewpoint
+    sensor_id: weather/dewpoint
+    topic: home/sensors/weather/dewpoint
+    location: Chièvres airport station
+    quantity: dewpoint
+    unit: "°C"
+    cadence: 60
+    hourly_only: true
+
