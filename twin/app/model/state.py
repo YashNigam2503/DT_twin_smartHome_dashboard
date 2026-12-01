@@ -233,6 +233,7 @@ class TwinState:
                 for up in ev_updates:
                     if up["action"] == "start":
                         ev_id = self.store.record_event_start(up["event_type"], room_id, ts.isoformat(), up.get("details"))
+                        self.event_detector.set_event_db_id(up["event_type"], ev_id)
                         ev_obj = Event(
                             id=ev_id,
                             event_type=up["event_type"],
@@ -245,8 +246,9 @@ class TwinState:
                         if up["event_type"] not in room.active_events:
                             room.active_events.append(up["event_type"])
                     elif up["action"] == "end":
+                        end_details = up.get("details", {})
                         if up.get("event_id"):
-                            self.store.record_event_end(up["event_id"], ts.isoformat())
+                            self.store.record_event_end(up["event_id"], ts.isoformat(), end_details)
                         # Remove from active
                         self.active_events = [e for e in self.active_events if not (e.event_type == up["event_type"] and e.room == room_id)]
                         if up["event_type"] in room.active_events:
@@ -255,6 +257,7 @@ class TwinState:
                         for re in self.recent_events:
                             if re.event_type == up["event_type"] and re.room == room_id and re.end_ts is None:
                                 re.end_ts = ts.isoformat()
+                                re.details = {**(re.details or {}), **end_details}
 
             # Evaluate mould risk
             mute_windows = self.event_detector.shower_mute_windows if room_id == "bathroom" else []

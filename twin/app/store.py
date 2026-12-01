@@ -109,13 +109,19 @@ class SQLiteStore:
             conn.commit()
             return event_id
 
-    def record_event_end(self, event_id: int, end_ts: str):
+    def record_event_end(self, event_id: int, end_ts: str, end_details: Optional[Dict[str, Any]] = None):
         with self.get_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(
-                "UPDATE events SET end_ts = ? WHERE id = ?",
-                (end_ts, event_id)
-            )
+            if end_details:
+                row = cursor.execute("SELECT details FROM events WHERE id = ?", (event_id,)).fetchone()
+                details = json.loads(row[0]) if row and row[0] else {}
+                details.update(end_details)
+                cursor.execute(
+                    "UPDATE events SET end_ts = ?, details = ? WHERE id = ?",
+                    (end_ts, json.dumps(details), event_id)
+                )
+            else:
+                cursor.execute("UPDATE events SET end_ts = ? WHERE id = ?", (end_ts, event_id))
             conn.commit()
 
     def record_prediction(self, ts: str, predicted: float):

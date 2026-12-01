@@ -652,14 +652,17 @@ function handleStateUpdate(state) {
     const hState = state.house.energy_state.toUpperCase();
     houseStateText.innerText = hState;
     if (hState === "ACTIVE") {
-      houseStatePill.style.background = "#ffedd5";
-      houseStatePill.style.color = "#c2410c";
+      houseStatePill.style.background = "#f1d72f";
+      houseStatePill.style.borderColor = "#f1d72f";
+      houseStatePill.style.color = "#0c0d0d";
     } else if (hState === "NIGHT") {
-      houseStatePill.style.background = "#e0e7ff";
-      houseStatePill.style.color = "#3730a3";
+      houseStatePill.style.background = "#4687f6";
+      houseStatePill.style.borderColor = "#4687f6";
+      houseStatePill.style.color = "#ffffff";
     } else {
-      houseStatePill.style.background = "#f1f5f9";
-      houseStatePill.style.color = "#475569";
+      houseStatePill.style.background = "#f5f5f5";
+      houseStatePill.style.borderColor = "#f5f5f5";
+      houseStatePill.style.color = "#0c0d0d";
     }
   }
 
@@ -707,11 +710,11 @@ function handleStateUpdate(state) {
     mlVersionEl.innerText = `v${meta.model_version || 1} (RF-200)`;
     mlDriftStateEl.innerText = (meta.drift_state || "OK").toUpperCase();
     if (meta.drift_state === "drift") {
-      mlDriftStateEl.style.color = "#dc2626";
+      mlDriftStateEl.style.color = "#e65656";
     } else if (meta.drift_state === "watch") {
-      mlDriftStateEl.style.color = "#ea580c";
+      mlDriftStateEl.style.color = "#e46c11";
     } else {
-      mlDriftStateEl.style.color = "#15803d";
+      mlDriftStateEl.style.color = "#60c395";
     }
 
     mlRollingMaeEl.innerText = meta.rolling_mae != null ? `${meta.rolling_mae.toFixed(1)} Wh` : "--";
@@ -994,6 +997,14 @@ function fitTextToRoom(textEl, rectEl, pad = 6) {
   }
 }
 
+// Chart palette for the dark theme (matches the CSS tokens in style.css)
+const CHART_GRID = "#272a29";
+const CHART_TEXT = "#9ca3af";
+const CHART_FONT = '10px "Helvetica Neue", Helvetica, Arial, sans-serif';
+const CHART_ACTUAL = "#60c395";
+const CHART_FORECAST = "#f1d72f";
+const CHART_ALERT = "#e65656";
+
 // Size a canvas to its parent at the device pixel ratio; returns a context drawing in CSS pixels.
 function prepareCanvas(canvas) {
   const width = canvas.parentElement.clientWidth;
@@ -1010,45 +1021,68 @@ function prepareCanvas(canvas) {
   return { ctx, width, height };
 }
 
-// Render Plain-language Event Feed
-function renderEventFeed(events) {
-  if (!events || events.length === 0) {
-    eventFeedList.innerHTML = `<div class="event-item">No recent events recorded.</div>`;
-    return;
+// Activity panel: plain-language event log, newest first
+const EVENT_TYPES = {
+  shower: { label: "Shower", lane: "Shower" },
+  cooking: { label: "Cooking", lane: "Cooking" },
+  high_usage: { label: "High usage", lane: "High usage" }
+};
+let lastFeedHtml = null;
+
+const pad2 = (n) => String(n).padStart(2, "0");
+const hhmm = (d) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function describeEvent(ev) {
+  const timeStr = ev.start_ts ? ev.start_ts.slice(11, 16) : "--:--";
+  const endTime = ev.end_ts ? ev.end_ts.slice(11, 16) : null;
+  const timedOut = ev.details?.end_reason === "max_duration_reached";
+  if (ev.event_type === "shower") {
+    if (!endTime) return `🚿 Shower detected in bathroom (humidity spike +${ev.details?.rise?.toFixed(1) || 8}%)`;
+    return timedOut
+      ? `🚿 Shower in bathroom from ${timeStr}, humidity still high after 2 h`
+      : `🚿 Shower in bathroom (${timeStr} – ${endTime}, humidity back to normal)`;
   }
+  if (ev.event_type === "cooking") {
+    if (!endTime) return `🍳 Cooking activity detected in kitchen (humidity spike +${ev.details?.rise?.toFixed(1) || 5}%)`;
+    return timedOut
+      ? `🍳 Cooking in kitchen from ${timeStr}, humidity still high after 2 h`
+      : `🍳 Cooking in kitchen (${timeStr} – ${endTime})`;
+  }
+  if (ev.event_type === "high_usage") {
+    return `⚠️ High energy usage alert: +${ev.details?.error || 0} Wh above forecast`;
+  }
+  return `${ev.event_type} event in ${ev.room || "house"}`;
+}
 
-  eventFeedList.innerHTML = events.slice(0, 15).map(ev => {
-    const timeStr = ev.start_ts ? ev.start_ts.replace("T", " ").slice(11, 16) : "--:--";
-    let desc = "";
-    let cls = ev.event_type;
+function renderEventFeed(events) {
+  events = events || [];
+  const typeKey = (ev) => (EVENT_TYPES[ev.event_type] ? ev.event_type : "other");
 
-    if (ev.event_type === "shower") {
-      if (ev.end_ts) {
-        const endTime = ev.end_ts.slice(11, 16);
-        desc = `🚿 Shower in bathroom (${timeStr} – ${endTime}, returned to baseline)`;
-      } else {
-        desc = `🚿 Shower detected in bathroom (humidity spike +${ev.details?.rise?.toFixed(1) || 8}%)`;
-      }
-    } else if (ev.event_type === "cooking") {
-      if (ev.end_ts) {
-        const endTime = ev.end_ts.slice(11, 16);
-        desc = `🍳 Cooking in kitchen completed (${timeStr} – ${endTime})`;
-      } else {
-        desc = `🍳 Cooking activity detected in kitchen (humidity spike +${ev.details?.rise?.toFixed(1) || 5}%)`;
-      }
-    } else if (ev.event_type === "high_usage") {
-      desc = `⚠️ High energy usage alert: +${ev.details?.error || 0} Wh above forecast`;
-    } else {
-      desc = `${ev.event_type} event in ${ev.room || 'house'}`;
-    }
-
-    return `
-      <div class="event-item ${cls}">
-        <span class="event-time">${timeStr}</span>
-        <span class="event-text">${desc}</span>
-      </div>
-    `;
-  }).join("");
+  // Event log (newest first)
+  let feedHtml;
+  if (events.length === 0) {
+    feedHtml = `<div class="event-item">No recent events recorded.</div>`;
+  } else {
+    feedHtml = events.slice(0, 15).map(ev => {
+      const type = typeKey(ev);
+      const d = ev.start_ts ? new Date(ev.start_ts) : null;
+      const day = d ? `${MONTHS[d.getMonth()]} ${d.getDate()}` : "";
+      const time = d ? hhmm(d) : "--:--";
+      const label = (EVENT_TYPES[type] || { label: "Event" }).label;
+      const open = ev.end_ts ? "" : `<span class="open">● ongoing</span>`;
+      return `
+      <div class="event-item ${type}">
+        <span class="event-time"><span class="day">${day}</span>${time}</span>
+        <span class="event-tag c-${type}">${label}</span>
+        <span class="event-text">${describeEvent(ev)}${open}</span>
+      </div>`;
+    }).join("");
+  }
+  if (feedHtml !== lastFeedHtml) {
+    lastFeedHtml = feedHtml;
+    eventFeedList.innerHTML = feedHtml;
+  }
 }
 
 // Render Responsive Canvas Energy Line Chart
@@ -1068,10 +1102,10 @@ function renderEnergyChart() {
   const xAt = (idx) => n === 1 ? padding.left + chartW / 2 : padding.left + (idx / (n - 1)) * chartW;
 
   // Grid Lines & Axis
-  ctx.strokeStyle = "#e2e8f0";
+  ctx.strokeStyle = CHART_GRID;
   ctx.lineWidth = 1;
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "10px sans-serif";
+  ctx.fillStyle = CHART_TEXT;
+  ctx.font = CHART_FONT;
   for (let i = 0; i <= 4; i++) {
     const yVal = Math.round((maxActual / 4) * i);
     const yPos = padding.top + chartH - (chartH * (yVal / maxActual));
@@ -1084,7 +1118,7 @@ function renderEnergyChart() {
 
   // Draw Forecast Line (Dashed Orange)
   ctx.beginPath();
-  ctx.strokeStyle = "#f59e0b";
+  ctx.strokeStyle = CHART_FORECAST;
   ctx.lineWidth = 2;
   ctx.setLineDash([4, 4]);
   energyHistory.forEach((pt, idx) => {
@@ -1099,7 +1133,7 @@ function renderEnergyChart() {
 
   // Draw Actual Appliance Energy Line (Solid Blue)
   ctx.beginPath();
-  ctx.strokeStyle = "#2563eb";
+  ctx.strokeStyle = CHART_ACTUAL;
   ctx.lineWidth = 2;
   energyHistory.forEach((pt, idx) => {
     const x = xAt(idx);
@@ -1118,8 +1152,8 @@ function renderEnergyChart() {
       ctx.arc(xAt(0), padding.top + chartH - (chartH * (value / maxActual)), 3, 0, Math.PI * 2);
       ctx.fill();
     };
-    if (pt.forecast != null) dot(pt.forecast, "#f59e0b");
-    dot(pt.actual, "#2563eb");
+    if (pt.forecast != null) dot(pt.forecast, CHART_FORECAST);
+    dot(pt.actual, CHART_ACTUAL);
   }
 
   // Draw Alert Markers (Red dots)
@@ -1127,7 +1161,7 @@ function renderEnergyChart() {
     if (pt.isAlert) {
       const x = xAt(idx);
       const y = padding.top + chartH - (chartH * (pt.actual / maxActual));
-      ctx.fillStyle = "#dc2626";
+      ctx.fillStyle = CHART_ALERT;
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -1146,7 +1180,7 @@ async function openRoomModal(roomId) {
   roomModal.classList.add("open");
   modalClose.focus();
   modalTitle.innerText = `${roomId.replace('_', ' ').toUpperCase()} - 24h Sensor History`;
-  modalBadges.innerHTML = `<span style="font-size:12px; color:#64748b;">Loading telemetry...</span>`;
+  modalBadges.innerHTML = `<span style="font-size:12px; color:#9ca3af;">Loading telemetry...</span>`;
 
   try {
     const resp = await fetch(`${TWIN_API_BASE}/rooms/${roomId}`);
@@ -1157,8 +1191,8 @@ async function openRoomModal(roomId) {
     modalBadges.innerHTML = `
       <span class="pill pill-time">Comfort: <b>${(r.comfort_state || 'unknown').toUpperCase()}</b></span>
       <span class="pill pill-time">Humidity: <b>${(r.humidity_state || 'normal').toUpperCase()}</b></span>
-      ${r.ventilate_advice ? '<span class="pill" style="background:#ffedd5; color:#c2410c;">Ventilate Advice ON</span>' : ''}
-      ${r.mould_risk ? '<span class="pill" style="background:#fee2e2; color:#b91c1c;">Mould Risk Warning</span>' : ''}
+      ${r.ventilate_advice ? '<span class="pill" style="background:rgba(228,108,17,0.14); border-color:rgba(228,108,17,0.5); color:#f8a668;">Ventilate Advice ON</span>' : ''}
+      ${r.mould_risk ? '<span class="pill" style="background:rgba(230,86,86,0.14); border-color:rgba(230,86,86,0.5); color:#f08a8a;">Mould Risk Warning</span>' : ''}
     `;
 
     lastRoomHistory = data;
@@ -1169,8 +1203,8 @@ async function openRoomModal(roomId) {
 }
 
 function drawRoomCharts(data) {
-  drawSimpleChart(modalTempCanvas, data.temperature_history || [], "°C", "#0284c7");
-  drawSimpleChart(modalHumidityCanvas, data.humidity_history || [], "%", "#16a34a");
+  drawSimpleChart(modalTempCanvas, data.temperature_history || [], "°C", "#4687f6");
+  drawSimpleChart(modalHumidityCanvas, data.humidity_history || [], "%", "#60c395");
 }
 
 function closeRoomModal() {
@@ -1192,10 +1226,10 @@ function drawSimpleChart(canvas, points, unit, strokeColor) {
   const chartW = width - padding.left - padding.right;
   const chartH = height - padding.top - padding.bottom;
 
-  ctx.strokeStyle = "#e2e8f0";
+  ctx.strokeStyle = CHART_GRID;
   ctx.lineWidth = 1;
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "10px sans-serif";
+  ctx.fillStyle = CHART_TEXT;
+  ctx.font = CHART_FONT;
 
   // Base Y Axis
   ctx.fillText(`${maxVal}${unit}`, 2, padding.top + 8);

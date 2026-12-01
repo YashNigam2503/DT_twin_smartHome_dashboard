@@ -32,8 +32,6 @@ class TwinMQTTClient:
         self.current_tick_ts: Optional[datetime] = None
         self.tick_lock = threading.Lock()
 
-        # Connect broadcaster hook to publish twin state back to MQTT topic
-        self.twin_state.on_state_tick = self.broadcast_state_snapshot
 
     def on_connect(self, client, userdata, flags, rc, properties=None):
         logger.info(f"Connected to MQTT broker with result code {rc}")

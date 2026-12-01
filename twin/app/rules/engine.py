@@ -185,6 +185,12 @@ class EventDetector:
         # Active cooking state
         self.active_cooking: Optional[Dict[str, Any]] = None
 
+    def set_event_db_id(self, event_type: str, db_id: int):
+        """Store the database id of the event that was just started, so its end can be recorded."""
+        active = self.active_shower if event_type == "shower" else self.active_cooking
+        if active is not None:
+            active["db_id"] = db_id
+
     def update_humidity(
         self,
         room: str,
