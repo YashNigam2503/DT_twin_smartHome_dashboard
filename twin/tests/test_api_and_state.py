@@ -67,3 +67,46 @@ def test_initial_state_and_rest_functions(test_setup):
 
     # Test transitions
     assert len(twin_state.transitions) > 0
+
+
+def test_stale_sensor_detected_each_tick_and_recovers(test_setup):
+    twin_state, store = test_setup
+    missing = "kitchen/temperature"
+    never_read = "laundry/temperature"
+    weather = [sid for sid, s in twin_state.sensors.items() if s.cadence_minutes == 60]
+    ten_min = [sid for sid, s in twin_state.sensors.items() if s.cadence_minutes == 10 and sid != never_read]
+
+    def run_tick(ts, skip=()):
+        for sid in ten_min:
+            if sid not in skip:
+                twin_state.process_reading(sid, ts, 50.0, "")
+        if ts.minute == 0:
+            for sid in weather:
+                twin_state.process_reading(sid, ts, 10.0, "")
+        twin_state.on_tick_completed(ts)
+
+    t0 = datetime(2016, 4, 1, 10, 0, 0)
+    run_tick(t0)
+    assert twin_state.sensors[missing].health == "ok"
+
+    # Missing sensor: still ok at 2 cadences (20 min), stale once it is older than that
+    run_tick(t0 + timedelta(minutes=10), skip={missing})
+    run_tick(t0 + timedelta(minutes=20), skip={missing})
+    assert twin_state.sensors[missing].health == "ok"
+    run_tick(t0 + timedelta(minutes=30), skip={missing})
+    assert twin_state.sensors[missing].health == "stale"
+    assert any(t.entity == f"sensor:{missing}" and t.to_state == "stale" for t in twin_state.transitions)
+    assert twin_state.get_full_state_dict()["sensors"][missing]["health"] == "stale"
+
+    # Weather (hourly) stays ok between its readings; the never-read sensor is left alone
+    for m in (40, 50):
+        run_tick(t0 + timedelta(minutes=m), skip={missing})
+        assert all(twin_state.sensors[sid].health == "ok" for sid in weather)
+    assert twin_state.sensors[never_read].health == "ok"
+    assert twin_state.sensors[never_read].last_ts is None
+
+    # The missing sensor reports again and recovers
+    run_tick(t0 + timedelta(minutes=60))
+    assert twin_state.sensors[missing].health == "ok"
+    assert all(twin_state.sensors[sid].health == "ok" for sid in weather)
+    assert any(t.entity == f"sensor:{missing}" and t.from_state == "stale" and t.to_state == "ok" for t in twin_state.transitions)

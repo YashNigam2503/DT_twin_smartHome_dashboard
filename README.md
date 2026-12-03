@@ -22,7 +22,7 @@ CSV ──> replay ──MQTT──> mosquitto ──MQTT──> twin ──WebS
 1. **`mosquitto`**: Eclipse Mosquitto MQTT broker on port 1883 with QoS 1.
 2. **`replay`**: Streams historical CSV data at configurable wall-clock speed without accumulating drift. Weather streams are emitted on the hour (minute 0).
 3. **`twin`**: FastAPI + SQLite representation model. Tracks entities, spatial layout, derived states with hysteresis, events (shower, cooking), 1-hour energy forecasting, drift monitoring, and retrains.
-4. **`dashboard`**: Lightweight web interface served by Nginx on `http://localhost:8080`. Features an SVG floor plan, live WebSocket telemetry, 24-hour canvas energy line charts, and event feeds.
+4. **`dashboard`**: Lightweight web interface served by Nginx on `http://localhost:8080`. Features an SVG floor plan, live WebSocket telemetry, 24-hour canvas energy line charts, and event feeds. A sensor health pill in the header shows "SENSORS OK" or the number of stale/suspect sensors, and lists the affected ones underneath.
 
 ---
 

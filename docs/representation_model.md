@@ -141,6 +141,8 @@ All thresholds and hysteresis bands are defined in `twin/app/rules/thresholds.ya
 ### F. Sensor Health (`ok`, `stale`, `suspect`)
 - `stale`: No reading received for more than 2x the sensor's cadence in twin time.
 - `suspect`: Reading pinned at known sensor limits (e.g. `outside_north/humidity` <= 1.0% or >= 99.9%).
+- Health is checked when a reading arrives and again for every sensor at the end of each tick, against that tick's timestamp and the sensor's own cadence (10 min for room and energy sensors, 60 min for weather). A sensor that has stopped sending therefore turns `stale`, and it returns to `ok` with its next reading. Sensors that have never sent a reading are not marked stale, and the end-of-tick check never clears `suspect`.
+- The dashboard header shows this as a sensor health pill ("SENSORS OK" or "N SENSOR ISSUES"), with a line underneath listing each affected sensor and its state.
 
 ---
 

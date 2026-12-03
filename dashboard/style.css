@@ -164,6 +164,31 @@ a { color: inherit; }
 
 .pill-energy-state .pill-label { color: inherit; opacity: 0.7; }
 
+/* Sensor health: the dot carries the colour, the text always says the state */
+.pill-sensors.ok .dot,
+.sensor-issues .ok { color: var(--gs-green); }
+.pill-sensors.suspect .dot,
+.sensor-issues .suspect { color: var(--color-warning); }
+.pill-sensors.stale .dot,
+.sensor-issues .stale { color: var(--gs-red); }
+
+/* One line under the header listing only the sensors with a problem */
+.sensor-issues {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 20px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.sensor-issues[hidden] { display: none; }
+
+.sensor-issues .dot { font-size: 9px; margin-right: 6px; }
+
 /* Pills reused inside the room modal (badges) */
 .modal-badges .pill {
   border: 1px solid var(--border-strong);
@@ -1201,6 +1226,7 @@ canvas#energyChart {
   .topnav-inner { padding: 12px 20px; gap: 10px 24px; }
   .nav-links { display: none; }
   .status-pills { margin-left: 0; }
+  .sensor-issues { padding: 0 20px 10px; justify-content: flex-start; }
   .hero { padding: 44px 20px 52px; }
   .dashboard-container { padding: 28px 20px 48px; }
   .outside-strip { padding: 12px 20px; gap: 8px 24px; justify-content: flex-start; }
@@ -1211,6 +1237,7 @@ canvas#energyChart {
 /* Phones: tighter gutters so the status strip and metric boxes fit at 320-480px */
 @media (max-width: 480px) {
   .topnav-inner { padding: 10px 12px; }
+  .sensor-issues { padding: 0 12px 8px; }
   .dashboard-container { padding: 20px 8px 40px; }
 
   .pill {

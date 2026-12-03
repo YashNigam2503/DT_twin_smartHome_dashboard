@@ -420,9 +420,29 @@ class TwinState:
                 active_remaining.append(ev)
         self.active_events = active_remaining
 
-        # 4. Notify broadcaster hook
+        # 4. Re-check sensor health against the completed tick, so a sensor that stops sending turns stale
+        self._recheck_sensor_health(tick_ts)
+
+        # 5. Notify broadcaster hook
         if self.on_state_tick:
             self.on_state_tick(self.get_full_state_dict())
+
+    def _recheck_sensor_health(self, tick_ts: datetime):
+        """Stale check for every sensor at the end of a tick, using each sensor's own cadence.
+        Sensors with no reading yet are left as they are. A stale sensor recovers in process_reading."""
+        for sid, sensor in self.sensors.items():
+            if sensor.last_ts is None:
+                continue
+            new_health = evaluate_sensor_health(
+                sid, sensor.last_value, datetime.fromisoformat(sensor.last_ts),
+                tick_ts, sensor.cadence_minutes, self.thresholds
+            )
+            if new_health == "ok" and sensor.health == "suspect":
+                continue  # only a new reading clears suspect
+            if new_health != sensor.health:
+                old_health = sensor.health
+                sensor.health = new_health
+                self._record_transition(f"sensor:{sid}", "health", old_health, new_health, tick_ts, False)
 
     def _record_transition(self, entity: str, attr: str, from_state: Optional[str], to_state: str, ts: datetime, mute: bool):
         tr = Transition(

@@ -635,6 +635,47 @@ async function fetchInitialState() {
   }
 }
 
+// Sensor health: "outside_north/humidity" -> "Outside (north) humidity"
+function sensorDisplayName(sensorId) {
+  const [place, quantity] = sensorId.split("/");
+  let name = place.replace(/_(north|south|east|west)$/, " ($1)").replace(/_/g, " ");
+  name = name.charAt(0).toUpperCase() + name.slice(1);
+  return quantity ? `${name} ${quantity.replace(/_/g, " ")}` : name;
+}
+
+// state.sensors is a dict: sensor_id -> {health, last_ts, ...}
+function renderSensorHealth(sensors) {
+  const pill = document.getElementById("sensor-health-pill");
+  const text = document.getElementById("sensor-health-text");
+  const list = document.getElementById("sensor-issues");
+  if (!pill || !text || !list) return;
+
+  const issues = Object.entries(sensors)
+    .filter(([, s]) => s && (s.health === "stale" || s.health === "suspect"))
+    .sort(([a], [b]) => a.localeCompare(b));
+  const level = issues.some(([, s]) => s.health === "stale") ? "stale" : issues.length ? "suspect" : "ok";
+
+  pill.classList.remove("ok", "suspect", "stale");
+  pill.classList.add(level);
+  text.textContent = issues.length === 0 ? "SENSORS OK"
+    : `${issues.length} SENSOR ${issues.length === 1 ? "ISSUE" : "ISSUES"}`;
+
+  list.replaceChildren();
+  for (const [sid, s] of issues) {
+    const item = document.createElement("span");
+    const dot = document.createElement("span");
+    dot.className = `dot ${s.health}`;
+    dot.setAttribute("aria-hidden", "true");
+    dot.textContent = "●";
+    const reason = s.health === "stale"
+      ? `last reading ${s.last_ts ? s.last_ts.slice(11, 16) : "--:--"}`
+      : "stuck at a sensor limit";
+    item.append(dot, `${sensorDisplayName(sid)}: ${s.health.toUpperCase()}, ${reason}`);
+    list.appendChild(item);
+  }
+  list.hidden = issues.length === 0;
+}
+
 // Handle State Update
 function handleStateUpdate(state) {
   currentState = state;
@@ -664,6 +705,10 @@ function handleStateUpdate(state) {
       houseStatePill.style.borderColor = "#f5f5f5";
       houseStatePill.style.color = "#0c0d0d";
     }
+  }
+
+  if (state.sensors) {
+    renderSensorHealth(state.sensors);
   }
 
   // Outside strip
