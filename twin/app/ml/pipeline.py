@@ -212,7 +212,7 @@ class MLModelManager:
         twin_time: datetime
     ):
         """Retrains on archive rows before replay_start (the original cutoff) plus the rows the twin
-        received over MQTT that are strictly older than twin_time (PLAN: drift monitor and retraining).
+        received over MQTT that are strictly older than twin_time.
 
         mqtt_records: one dict per received tick, {"date": datetime, <CSV column>: value, ...}.
         Validation MAE, both baselines and the alert threshold are recomputed on the last 14 days;

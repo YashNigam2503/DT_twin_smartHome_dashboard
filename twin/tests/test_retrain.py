@@ -1,4 +1,4 @@
-"""Retraining follows PLAN (drift monitor and retraining): archive rows before REPLAY_START plus the
+"""Retraining uses archive rows before REPLAY_START plus the
 readings the twin received over MQTT, every row older than twin time, validation MAE and alert
 threshold recomputed. Readings go through TwinState.process_reading exactly as the MQTT client does."""
 from datetime import datetime
